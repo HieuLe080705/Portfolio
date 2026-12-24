@@ -1,0 +1,6 @@
+node_modules
+dist
+out
+# inputs that stay on the computer: raw data exports and a reference video by someone else
+source files/
+june_nguyen_showreel_2026*.mp4

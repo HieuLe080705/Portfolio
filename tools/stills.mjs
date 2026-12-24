@@ -1,0 +1,6 @@
+// renders chosen frames of a composition into one contact sheet. usage: node tools/stills.mjs OUTDIR COMP t1 t2 ...
+import { bundle } from '@remotion/bundler'; import { renderStill, selectComposition, openBrowser } from '@remotion/renderer'; import path from 'node:path';
+const [, , dir, id, ...ts] = process.argv, serveUrl = await bundle({ entryPoint: path.resolve('film/index.jsx') }), o = { chromiumOptions: { gl: 'angle' } }, browser = await openBrowser('chrome', o);
+const jobs = id.split(',').flatMap((c) => ts.map((t) => [c, t])), comps = {}; for (const c of new Set(jobs.map((j) => j[0]))) comps[c] = await selectComposition({ serveUrl, id: c, puppeteerInstance: browser, ...o });
+const run = async () => { while (jobs.length) { const [c, t] = jobs.shift(), comp = comps[c]; await renderStill({ composition: comp, serveUrl, frame: Math.min(comp.durationInFrames - 1, Math.round(t * comp.fps)), output: `${dir}/${c}_${t}.jpeg`, imageFormat: 'jpeg', scale: 0.5, puppeteerInstance: browser, timeoutInMilliseconds: 90000, onBrowserLog: (l) => l.type === 'error' && console.log(l.text.slice(0, 200)), ...o }); } };
+await Promise.all([run(), run(), run(), run()]); await browser.close({ silent: true }); process.exit(0);

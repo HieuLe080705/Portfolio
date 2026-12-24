@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le Minh Hieu | Finance, valuation and quantitative research</title>
+<meta name="description" content="Le Minh Hieu, final-year Finance and Economics student at RMIT Hanoi. Equity valuation, risk and quantitative research, told in one continuous 3D shot.">
+<meta name="theme-color" content="#0b2a26">
+<meta property="og:title" content="Le Minh Hieu | Finance, valuation and quantitative research">
+<meta property="og:description" content="Equity valuation, risk and quantitative research, told in one continuous 3D shot.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="./og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%230b2a26' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23f5c842' d='M1 4h1v3H1zM3 2h1v5H3zM5 1h1v6H5z'/%3E%3C/svg%3E">
+<script>try{var h=document.documentElement,q=new URLSearchParams(location.search),s;try{s=sessionStorage.getItem('film')}catch(e){}if(!s&&!location.hash&&!q.has('fast')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('gated')}catch(e){}</script>
+</head>
+<body>
+<dialog id="gate" class="gate" tabindex="-1" aria-label="Opening film, 20 seconds">
+  <video playsinline preload="auto" aria-label="From a satellite over Vietnam to a trading screen: the work of Le Minh Hieu in 20 seconds."></video>
+  <div class="gbar"><button class="btn solid" id="g-sound">Play with sound</button><button class="btn line" id="g-skip">Skip film</button></div>
+  <i id="g-line" aria-hidden="true"></i>
+</dialog>
+<a class="skip" href="#work">Skip to projects</a>
+<div class="ground" aria-hidden="true"></div>
+<div class="numerals" aria-hidden="true">
+  <b data-n="3">56%</b><b data-n="4">4.21%</b><b data-n="5">13.47%</b>
+</div>
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="mark" href="#top">Le Minh Hieu</a>
+  <nav aria-label="Main">
+    <a href="#cases">Cases</a><a href="#market">Market</a><a href="#work">Projects</a><a href="#people">Experience</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="clock" role="img" aria-label="Page progress, shown as a trading day from 09:00 to 14:45"><span id="time">09:00</span><i><em id="daybar"></em></i></div>
+  <button class="btn solid small" data-open="sheet">Tear sheet</button>
+</header>
+
+<main id="top">
+  <section class="scene hero" data-s="0">
+    <div class="pin">
+      <div class="copy">
+        <h1><span class="vh">Le Minh Hieu. </span>I turn data into investment cases.</h1>
+        <p>Final-year Finance and Economics student at RMIT Hanoi. CFA Level I passed. Aiming for equity research and investment banking.</p>
+        <div class="acts"><button class="btn solid" data-open="film">Watch the film</button><button class="btn line" data-open="sheet">Tear sheet</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" data-s="1" id="cases" style="--len:2.3">
+    <div class="pin"><div class="copy left">
+      <h2>2,696 pharmacies, seen from orbit.</h2>
+      <p>My team valued the company behind them for the CFA Institute Research Challenge.</p>
+      <dl><div><dt>Recommendation</dt><dd>Buy</dd></div><div><dt>Implied upside</dt><dd>22.3%</dd></div></dl>
+    </div></div>
+  </section>
+
+  <section class="scene" data-s="2" style="--len:2.6">
+    <div class="pin"><div class="copy right">
+      <h2>Then down to street level.</h2>
+      <p>Hanoi. <b class="k-gold">Gold</b> stores have no rival within 1 km. <b class="k-teal">Teal</b> is Pharmacity.</p>
+      <dl><div><dt>Long Châu in Hanoi</dt><dd>309</dd></div><div><dt>With no rival within 1 km</dt><dd>168</dd></div></dl>
+      <small>Imagery: NASA. Terrain: AWS Terrain Tiles. Streets: © OpenStreetMap contributors.</small>
+    </div></div>
+  </section>
+
+  <section class="scene" data-s="3" style="--len:1.9">
+    <div class="pin"><div class="copy left">
+      <h2>56% of the network stands alone.</h2>
+      <p>1,504 stores, one gold seed each, with no rival within 1 km.</p>
+      <small>Straight-line distance. Official store lists, 10 October 2026.</small>
+    </div></div>
+  </section>
+
+  <section class="scene" data-s="4" style="--len:2">
+    <div class="pin"><div class="copy right">
+      <h2>Know the bad day before it comes.</h2>
+      <p>Five US stocks, fourteen trading days. One-day loss at 99% confidence: 4.21%.</p>
+      <dl><div><dt>Unhedged result</dt><dd>-USD1,900</dd></div><div><dt>After the futures hedge</dt><dd>+USD287</dd></div></dl>
+    </div></div>
+  </section>
+
+  <section class="scene" data-s="5" style="--len:2.4">
+    <div class="pin"><div class="copy base">
+      <h2>A trading idea, written as rules.</h2>
+      <div><p>A Python bot for VN30 futures. It won a 20% QuantVN scholarship.</p>
+      <dl><div><dt>Annual return</dt><dd>13.47%</dd></div><div><dt>Maximum drawdown</dt><dd>-9.29%</dd></div><div><dt>Sharpe ratio</dt><dd>1.45</dd></div></dl>
+      <small>Out-of-sample, after fees. Curve: full backtest, 2018 to 2026.</small></div>
+    </div></div>
+  </section>
+
+  <section class="lab" id="quantum" aria-labelledby="qt-h">
+    <div class="pin"><div class="copy left">
+      <h2 id="qt-h">64 futures, held at once.</h2>
+      <p>A quantum walk reads the market, weighs 64 next moves, then measures one.</p>
+      <dl aria-hidden="true"><div><dt>Chance of a rise</dt><dd id="qup">50%</dd></div><div><dt>Last measurement</dt><dd id="qmove">waiting</dd></div></dl>
+      <div class="acts"><button class="btn line" id="measure">Measure now</button></div>
+      <small>Seven simulated qubits, calculated in your browser. A concept made for this site, not a trading edge.</small>
+    </div></div>
+  </section>
+
+  <section class="floor" id="market" aria-labelledby="mk-h">
+    <div class="pin">
+      <div class="say">
+        <h2 id="mk-h">Now they trade.</h2>
+        <p>A simulated exchange, live in your browser: my bot, the quantum walk and you.</p>
+      </div>
+      <div class="tag" id="lasttag" aria-hidden="true"></div>
+      <div class="book" aria-hidden="true"><div class="cap"><span>Price</span><span>Size</span></div><ol id="asks"></ol><p id="spread"></p><ol id="bids"></ol><div class="cap"><span>Last trades</span></div><ol id="tape"></ol></div>
+      <div class="desk">
+        <div class="bot"><h3>My bot: <span id="botpos">flat</span></h3><ul id="rules"><li>Trend<b></b></li><li>20-bar breakout<b></b></li><li>Volume<b></b></li><li>Volatility<b></b></li></ul></div>
+        <dl class="pnl"><div><dt>Bot, points</dt><dd id="botpnl">0.0</dd></div><div><dt>Quantum</dt><dd id="qpnl">0.0</dd></div><div><dt>You</dt><dd id="youpnl">0.0</dd></div></dl>
+        <div class="trade"><div><button class="btn line" data-trade="-1">Sell <span id="bidpx"></span></button><button class="btn solid" data-trade="1">Buy <span id="askpx"></span></button></div>
+        <div class="tools"><button data-close-pos>Close position</button><button data-shock>Add a price shock</button><button id="play" aria-pressed="false">Pause</button></div><p id="told" role="status"></p></div>
+        <small>Simulated prices, no real money. This market trends by design, so a profit here proves nothing.</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" data-s="6" style="--len:2.2">
+    <div class="pin"><div class="copy sky left">
+      <h2>Two futures for gold.</h2>
+      <p>189 months of prices in. 24 months of forecast out.</p>
+      <dl><div><dt>Course mark</dt><dd>94.6 / 100</dd></div><div><dt>Holdout error (MAPE)</dt><dd>13.1%</dd></div></dl>
+    </div></div>
+  </section>
+
+  <div class="day" data-s="7">
+    <section class="work" id="work" aria-labelledby="work-h">
+      <div class="reel">
+        <div class="track">
+          <div class="intro"><h2 id="work-h">The work behind the numbers.</h2><p>Open any project for the method, the result and what I learned.</p><button class="lnk" id="loops">Pause videos</button></div>
+        </div>
+      </div>
+      <div class="more"><h3>Economics, strategy and client work</h3><ul id="rows"></ul></div>
+    </section>
+
+    <section class="people" id="people" aria-labelledby="people-h">
+      <figure class="wide"><img src="./img/team-event.webp" width="1500" height="1008" loading="lazy" alt="Five RMIT Student Ambassadors, including Hieu, seated on stage at a university information event in Thanh Hoa"><figcaption>RMIT information event, Thanh Hóa, October 2024</figcaption></figure>
+      <div class="role">
+        <h2 id="people-h">From event member to coordinator in 16 months.</h2>
+        <p>At the RMIT Student Ambassadors Team in Hanoi, I helped run events for 100 to 300 students and parents with teams of 20.</p>
+        <ol>
+          <li><b>Event Member</b><span>Oct 2023 to Jan 2024</span></li>
+          <li><b>Event Coordinator Trainee</b><span>Jan to Sep 2024</span></li>
+          <li><b>Event Coordinator</b><span>Oct 2024 to Jan 2025</span></li>
+        </ol>
+        <p class="club">I also researched business and finance trends for BF News at the RMIT Business and Finance Hanoi Club, November 2023 to February 2024.</p>
+      </div>
+      <figure class="small"><img src="./img/recruitment.webp" width="590" height="332" loading="lazy" alt="Student Ambassadors with laptops interviewing at a table"><figcaption>Recruitment interviews for new members</figcaption></figure>
+    </section>
+
+    <section class="principles" aria-labelledby="pr-h">
+      <h2 id="pr-h">How I work</h2>
+      <div id="principles"></div>
+    </section>
+  </div>
+
+  <section class="scene close" data-s="8" id="contact" style="--len:2.4">
+    <div class="pin"><div class="copy left">
+      <h2>Hiring in equity research or investment banking?</h2>
+      <p>I graduate in January 2027.</p>
+      <div class="acts"><a class="btn solid" href="mailto:hieule080705@gmail.com">Email me</a><a class="btn line" href="./CV-Le-Minh-Hieu.pdf" target="_blank" rel="noopener">Open CV</a></div>
+      <ul class="links">
+        <li><a href="https://www.linkedin.com/in/l%C3%AA-hi%E1%BA%BFu-0890b4291/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/HieuLe080705" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="tel:+84368766905">(+84) 368 766 905</a></li>
+        <li><a href="https://credentials.cfainstitute.org/7a19ca22-d422-424d-9505-b6f014654eb8#acc.rOTk8Cj6" target="_blank" rel="noopener">CFA Level I credential</a></li>
+      </ul>
+    </div></div>
+  </section>
+</main>
+
+<dialog id="film" class="film" aria-label="Film"><button class="x" data-close>Close</button><video controls playsinline preload="none" poster="./film.webp"></video></dialog>
+
+<dialog id="sheet" class="sheet" aria-labelledby="sh-h">
+  <button class="x" data-close>Close</button>
+  <header><img src="./img/portrait-crop.webp" width="572" height="824" alt="Portrait of Le Minh Hieu" loading="lazy"><div><h2 id="sh-h">Le Minh Hieu</h2><p>Finance and Economics, RMIT University Hanoi. Aiming for equity research and investment banking.</p></div></header>
+  <div class="cols">
+    <section><h3>Results</h3><table>
+      <tr><th scope="row">FPT Retail, CFA Research Challenge (team)</th><td>Buy, 22.3% upside</td></tr>
+      <tr><th scope="row">FPT valuation, December 2024</th><td>VND200,000 target against VND150,000</td></tr>
+      <tr><th scope="row">VN30 futures bot, out-of-sample after fees</th><td>13.47% a year, 1.45 Sharpe</td></tr>
+      <tr><th scope="row">Olam Agri acquisition case</th><td>25.06% IRR, 7.13% WACC</td></tr>
+      <tr><th scope="row">Active portfolios against benchmark (team)</th><td>+1.93 and +1.34 points</td></tr>
+      <tr><th scope="row">Gold forecasting project</th><td>94.6 / 100</td></tr>
+    </table></section>
+    <section><h3>Education</h3><p><b>RMIT University, Hanoi</b><br>Double major in Finance and Economics<br>October 2023 to January 2027 (expected). GPA 3.0 / 4.0</p><p><b>Lam Son Specialised School, Thanh Hóa</b><br>Mathematics. GPA 9.3 / 10</p>
+    <h3>Certificates</h3><p>CFA Program Level I exam, passed March 2026<br><a href="https://edu.google.accredible.com/2d37f707-332d-453b-a61b-55f4abaa6eb3#acc.olbj976L" target="_blank" rel="noopener">Gemini Certified University Student</a><br>IELTS 7.0</p></section>
+    <section><h3>Skills</h3><p>Financial statement analysis, financial modelling, quantitative risk analysis, equity valuation, backtesting</p><p>Python, R, Excel, Tableau, PowerPoint</p>
+    <h3>Contact</h3><p><a href="mailto:hieule080705@gmail.com">hieule080705@gmail.com</a><br><a href="tel:+84368766905">(+84) 368 766 905</a></p><a class="btn dark" href="./CV-Le-Minh-Hieu.pdf" target="_blank" rel="noopener">Open CV</a></section>
+  </div>
+</dialog>
+
+<dialog id="project" class="project" aria-labelledby="pj-h"><button class="x" data-close>Close</button><div id="pj"></div></dialog>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
