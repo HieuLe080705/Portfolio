@@ -1,0 +1,191 @@
+## fpt-company-valuation | Báo cáo định giá công ty FPT | Đầu tư cổ phiếu và quản lý danh mục, Bài tập 2: Báo cáo định giá công ty, Dự án cá nhân, Tỷ trọng 50%, Nộp ngày 15/12/2024, HD 80.5 (80.5/100)
+L: FPT hoạt động trong dịch vụ công nghệ, viễn thông và giáo dục, với cơ hội tăng trưởng ở trí tuệ nhân tạo, điện toán đám mây, trung tâm dữ liệu và thị trường công nghệ quốc tế. Dự án gắn với thực tế này yêu cầu đánh giá kết quả tài chính, triển vọng kinh doanh, các rủi ro chính và giá trị cổ phiếu tiềm năng của công ty trong một báo cáo đầu tư chuyên nghiệp dài 12 trang.
+H: Việc tôi làm
+- Phân tích các mảng kinh doanh, kết quả quá khứ và động lực doanh thu chính của FPT.
+- Đánh giá khả năng sinh lời, hiệu quả hoạt động, đòn bẩy, khả năng trả lãi và cơ cấu vốn.
+- Xây dựng giả định dự báo từ dữ liệu của công ty, thị trường và ngành.
+- Kết hợp kết quả chiết khấu cổ tức và định giá tương đối để đưa ra giá mục tiêu và khuyến nghị đầu tư.
+H: Kết quả định giá và khuyến nghị đầu tư
+P: Phân tích ước tính giá trị FPT khoảng VND200,000 mỗi cổ phiếu, so với giá đóng cửa VND150,000 ngày 13/12/2024. Giá mục tiêu cao hơn giá thị trường VND50,000 và ủng hộ khuyến nghị MUA.
+P: Khuyến nghị dựa trên tăng trưởng của mảng công nghệ, cơ hội từ AI, điện toán đám mây và đầu tư trung tâm dữ liệu, cùng khả năng sinh lời ổn định, lịch sử cổ tức, khả năng trả lãi và cơ cấu vốn của công ty.
+H: Bài học
+P: Tôi học được rằng phương pháp định giá phải được chọn theo đặc điểm tài chính của công ty và độ tin cậy của thông tin hiện có. Mô hình phức tạp hơn chưa chắc cho ước tính đáng tin hơn. So sánh nhiều cách tiếp cận giúp tôi cân nhắc các giả định trái ngược và bớt phụ thuộc vào một mô hình duy nhất khi đưa ra khuyến nghị cuối cùng.
+I: Bảng giả định định giá tương đối và dự báo giá cổ phiếu FPT. || Giả định định giá tương đối và dữ liệu đầu vào cho dự báo trong phân tích FPT.
+I: Phân tích DuPont về ROE của FPT và so sánh biên lợi nhuận ròng với các công ty cùng ngành. || Bằng chứng DuPont và so sánh cùng ngành cho phần đánh giá công ty.
+## equity-portfolio-management | Báo cáo quản lý danh mục cổ phiếu | Đầu tư cổ phiếu và quản lý danh mục, Bài tập 3: Báo cáo quản lý danh mục cổ phiếu, Dự án nhóm, Tỷ trọng 36%, Nộp ngày 17/01/2025, DI 79.25 (79.25/100)
+L: Thị trường cổ phiếu Việt Nam bước vào cuối năm 2024 với điều kiện vĩ mô cải thiện, chênh lệch lớn giữa các ngành và biến động ngắn hạn tăng lên. Dự án yêu cầu xây dựng và đánh giá một danh mục VN30 thụ động, một danh mục chủ động ban đầu dựa trên nghiên cứu đầu tư, và một danh mục chủ động điều chỉnh theo thông tin thị trường mới và rủi ro thay đổi.
+H: Việc tôi làm
+- Phân tích từ trên xuống về kinh tế Việt Nam và sáu ngành cổ phiếu lớn.
+- Đánh giá mười cổ phiếu VN30 bằng yếu tố cơ bản, hệ số định giá, động lực tăng trưởng và chỉ báo kỹ thuật.
+- Xây dựng một danh mục thụ động và hai danh mục chủ động, mỗi danh mục VND100 tỷ, với tỷ trọng cổ phiếu có lý giải.
+- Tái phân bổ danh mục chủ động thứ hai theo tín hiệu kỹ thuật mới, tin doanh nghiệp, tâm lý thị trường và rủi ro hệ thống.
+- Đánh giá hiệu quả qua lợi nhuận, mức đóng góp, hiệu ứng phân bổ và chọn cổ phiếu, beta, độ biến động, sai số bám chỉ số và các thước đo điều chỉnh theo rủi ro.
+H: Hiệu quả danh mục và cách dùng để ra quyết định
+P: Danh mục chủ động 1 đạt 2.34%, so với 0.41% của chỉ số tham chiếu. Danh mục tạo ra khoảng VND2.34 tỷ và vượt chỉ số 1.93 điểm phần trăm.
+P: Khi thị trường giảm sau đó, danh mục chủ động 2 đạt -3.28%, so với -4.62% của chỉ số. Dù không có lợi nhuận tuyệt đối dương, danh mục vẫn vượt 1.34 điểm phần trăm, lỗ ít hơn so với giữ nguyên cơ cấu ban đầu, đồng thời có độ biến động và độ nhạy thị trường thấp hơn.
+H: Bài học
+P: Tôi học cách đánh giá danh mục theo cả nghĩa tuyệt đối lẫn tương đối. Một danh mục có thể thắng chỉ số mà vẫn mất giá trị khi thị trường đi xuống. Dự án cũng cho tôi thấy việc chọn cổ phiếu, phân bổ ngành và tái cân bằng ảnh hưởng đến hiệu quả ra sao khi điều kiện thay đổi, và vì sao tỷ trọng danh mục phải gắn rõ ràng với bằng chứng vĩ mô, phân tích công ty và hồ sơ rủi ro mong muốn.
+I: Biểu đồ đường so sánh tăng trưởng xuất khẩu và tiêu dùng tư nhân của Việt Nam đến hết quý 3/2024. || Bằng chứng vĩ mô về xuất khẩu và tiêu dùng tư nhân.
+I: Biểu đồ cột so sánh tăng trưởng kinh tế và các ngành của Việt Nam trong quý 3 năm 2023 và 2024. || So sánh tăng trưởng kinh tế và các ngành của Việt Nam.
+I: Biểu đồ doanh số bán lẻ và mức tăng trưởng chín tháng đầu năm từ 2021 đến 2024 của Việt Nam. || Số liệu bán lẻ dùng trong phân tích ngành.
+I: Biểu đồ lạm phát chung và lạm phát cơ bản theo tháng của Việt Nam trong năm 2024. || Bối cảnh lạm phát chung và lạm phát cơ bản cho chiến lược danh mục.
+I: Bảng so sánh danh mục thụ động, Chủ động 1 và Chủ động 2 về lợi nhuận, rủi ro, phân rã hiệu quả và kết quả đầu tư. || So sánh lợi nhuận, rủi ro, phân rã hiệu quả và kết quả đầu tư.
+I: Bảng so sánh alpha thực hiện, tổng lợi nhuận và lợi nhuận chủ động của hai danh mục chủ động. || Danh mục chủ động 2 vượt chỉ số dù lợi nhuận tuyệt đối âm.
+## government-bond-trading | Mô phỏng giao dịch trái phiếu chính phủ | Thị trường tiền tệ và nợ, Bài tập 3: Mô phỏng giao dịch trái phiếu chính phủ, Dự án nhóm, Nộp ngày 22/05/2025, HD 82.2 (74/90)
+L: Thị trường trái phiếu chính phủ khi đó đối mặt với bất định lãi suất tăng cao và giá biến động mạnh, đòi hỏi chiến lược cân bằng giữa rủi ro lãi suất, chi phí mua và nghĩa vụ nợ tương lai. Dự án nhóm yêu cầu xây dựng danh mục trái phiếu chính phủ Úc bằng phương pháp khớp dòng tiền, và dự báo đường cong lợi suất của chính phủ Mỹ khi điều kiện vĩ mô thay đổi.
+H: Việc tôi làm
+- Đảm nhận vai trò chuyên viên phân tích, xây dựng chiến lược thu nhập cố định theo mục tiêu danh mục.
+- Dùng Excel tính dòng tiền trái phiếu, số lượng nắm giữ, thời hạn bình quân, độ lồi và chênh lệch khi khớp nghĩa vụ nợ.
+- Xây dựng và so sánh các danh mục trái phiếu chính phủ Úc: coupon thấp, coupon cao và lợi suất cao.
+- Xem xét các động lực vĩ mô của lãi suất và dự báo đường cong lợi suất của chính phủ Mỹ.
+H: Lựa chọn danh mục và quyết định khớp nghĩa vụ nợ
+P: Danh mục coupon cao, Danh mục B, khớp nghĩa vụ nợ sát nhất, với tổng chênh lệch dòng tiền mô hình là AUD2,821. Tuy nhiên, danh mục lợi suất cao, Danh mục C, chỉ cần khoảng AUD238.47 triệu, ít hơn hai cấu trúc còn lại khoảng AUD2 triệu.
+P: Vì vậy Danh mục C được chọn làm phương án ưu tiên do có hiệu quả chi phí tốt nhất. Quyết định thừa nhận rằng Danh mục B khớp dòng tiền sát hơn, còn Danh mục C cân bằng tốt hơn giữa mức bao phủ nghĩa vụ nợ và chi phí đầu tư ban đầu.
+H: Bài học
+P: Tôi hiểu rằng khớp dòng tiền là một bài toán tối ưu có ràng buộc, trong đó mức khớp giữa tài sản và nghĩa vụ nợ bị giới hạn bởi điều kiện giao dịch và cấu trúc thực tế. Dự án giúp tôi hiểu sâu hơn về thị trường nợ toàn cầu và diễn biến lợi suất chính phủ trong việc ra quyết định thực tế.
+I: Biểu đồ khoảng cách giữa biến động trái phiếu và biến động cổ phiếu từ 2018 đến 2024. || Bối cảnh bất định lãi suất và biến động trái phiếu so với cổ phiếu.
+I: Biểu đồ cột so sánh tổng chi phí của các danh mục miễn nhiễm A, B và C. || Danh mục C có chi phí mua thấp nhất theo mô hình.
+I: Ba biểu đồ tròn so sánh phân bổ trái phiếu theo kỳ hạn của Danh mục A, B và danh mục cuối cùng. || Đa dạng hóa và phân bổ kỳ hạn giữa các danh mục miễn nhiễm.
+I: Đường cong lợi suất chính phủ Mỹ có chú thích về kỳ vọng thị trường và phần bù thanh khoản. || Cách diễn giải đường cong lợi suất dùng trong dự báo lãi suất Mỹ.
+I: Biểu đồ các khoản chi trực tiếp của Mỹ cho quân nhân và cựu binh từ 2013 đến 2025. || Một yếu tố tài khóa được xét trong phân tích lợi suất vĩ mô.
+## us-equity-risk-management | Mô phỏng danh mục cổ phiếu Mỹ và quản trị rủi ro | Phái sinh và quản trị rủi ro, Bài tập 3: Mô phỏng danh mục cổ phiếu Mỹ và quản trị rủi ro, Dự án cá nhân, Nộp ngày 17/09/2025, HD 82 (82/100)
+L: Dự án cá nhân này xây dựng và quản lý một danh mục năm cổ phiếu Mỹ trong mười bốn phiên giao dịch, kết hợp nhóm phòng thủ và tăng trưởng, đồng thời đối mặt với rủi ro tập trung vào ít công ty và biến động chung của thị trường. Yêu cầu là đánh giá các cổ phiếu qua bằng chứng vĩ mô, cơ bản và kỹ thuật, đo lường rủi ro bằng CAPM và VaR, và thử hợp đồng tương lai cùng quyền chọn làm công cụ phòng hộ.
+H: Việc tôi làm
+- Xây dựng danh mục S&P 500 đa ngành gồm NEE, PG, LLY, DAY và NVDA.
+- Đánh giá rủi ro hệ thống và rủi ro riêng của năm cổ phiếu.
+- Áp dụng CAPM để đánh giá mức độ phơi nhiễm thị trường và giới hạn của đa dạng hóa trong một danh mục tập trung.
+- Ước tính VaR 99% một ngày bằng phân tích lịch sử và mô phỏng Monte Carlo 5,000 kịch bản.
+- Thiết kế phòng hộ chỉ số bằng một vị thế bán hợp đồng tương lai E-mini S&P 500 và phòng hộ riêng cổ phiếu bằng quyền chọn bán NVDA.
+H: Ước tính rủi ro và kết quả phòng hộ
+P: Phân tích lịch sử ước tính VaR 99% một ngày của danh mục khoảng 4.21%, tương đương USD12,708 theo giá trị danh mục trong mô hình.
+P: Danh mục không phòng hộ có lợi nhuận thực hiện -0.63%, tương ứng khoản lỗ ban đầu khoảng USD1,900. Vị thế bán hợp đồng tương lai E-mini S&P 500 lãi khoảng USD2,187, bù khoản lỗ đó và đưa kết quả ròng sau phòng hộ về lãi khoảng USD287.
+P: Kết quả cho thấy phòng hộ bằng hợp đồng tương lai chỉ số có thể giảm phơi nhiễm thị trường chung trong giai đoạn mô phỏng. Nó không chứng minh rằng cách phòng hộ đó vẫn hiệu quả khi điều kiện thị trường, tỷ lệ phòng hộ hoặc mức rủi ro cơ sở khác đi.
+H: Bài học
+P: Tôi học được rằng rủi ro danh mục trong thời gian ngắn không thể mô tả đáng tin cậy chỉ bằng một mô hình. Giả định beta ổn định và đa dạng hóa của CAPM khá gò bó với một danh mục tập trung năm cổ phiếu, chỉ quan sát trong mười bốn phiên. VaR hữu ích để diễn đạt mức lỗ tiềm năng ở một độ tin cậy xác định, nhưng vẫn cần kiểm định sức chịu đựng và thước đo rủi ro đuôi để đánh giá những kết quả vượt ngưỡng mô hình.
+P: Nhìn chung, bài tập giúp tôi quen hơn với việc áp dụng nhiều công cụ phái sinh trong thực tế, với mục tiêu chính là hiểu cách dùng chúng để phòng hộ rủi ro danh mục một cách có cấu trúc và kỷ luật.
+I: Bảng chỉ số cơ bản và định giá của P&G kèm đánh giá đặc tính phòng thủ. || Bằng chứng cơ bản và định giá cho một cổ phiếu phòng thủ trong danh mục.
+I: Các bảng độ nhạy của nhân tố và ngành MSCI với lãi suất và tăng trưởng kinh tế. || Độ nhạy theo nhân tố và ngành dùng khi xây dựng danh mục.
+I: Sơ đồ chu kỳ kinh tế toàn cầu, đặt nước Mỹ gần giai đoạn chuyển tiếp cuối chu kỳ. || Bối cảnh chu kỳ kinh tế cho phân bổ phòng thủ và tăng trưởng.
+I: Tỷ trọng ban đầu, lợi nhuận kỳ vọng và độ lệch chuẩn của NEE, PG, LLY, DAY và NVDA. || Phân bổ danh mục ban đầu và dữ liệu rủi ro trong mô hình.
+I: Bảng VaR ở các mức tin cậy 99, 95 và 90 phần trăm. || Phép tính VaR một ngày theo dữ liệu lịch sử.
+I: Biểu đồ phân phối lợi nhuận danh mục từ mô phỏng Monte Carlo. || Phân phối lợi nhuận Monte Carlo dùng để xem xét rủi ro lỗ của danh mục.
+I: Bảng lãi lỗ khi phòng hộ bằng quyền chọn bán NVDA. || Đánh giá phòng hộ riêng cổ phiếu bằng quyền chọn bán.
+## olam-agri-acquisition | Dự án mua lại của Olam Agri | Tài chính quốc tế, Bài tập 3: Nghiên cứu tình huống, Dự án cá nhân, Nộp ngày 16/01/2026, HD 84 (84/100)
+L: Thương vụ mua lại và nâng cấp một nhà máy bột mì tại Việt Nam giúp Olam Agri nhanh chóng tham gia thị trường bột mì cho mì sợi, bánh mì và bánh ngọt đang tăng trưởng. Tuy nhiên, lúa mì nhập khẩu khiến dự án chịu ảnh hưởng của giá hàng hóa toàn cầu, dòng tiền hoạt động chủ yếu bằng VND, còn lợi nhuận phải được đánh giá và chuyển về công ty mẹ ở Singapore bằng SGD. Bài tình huống cá nhân này yêu cầu xác định công ty mẹ có nên thực hiện khoản đầu tư mười năm hay không.
+H: Việc tôi làm
+- Đánh giá nhu cầu bột mì tại Việt Nam và rủi ro quốc gia theo khung kiểu ICRG về chính trị, pháp lý, lạm phát, lãi suất và tỷ giá.
+- Phân tích nên vay vốn ở Việt Nam hay Singapore.
+- Áp dụng ngang giá sức mua tương đối để dự báo tỷ giá VND/SGD.
+- Ước tính WACC và đánh giá thương vụ qua NPV, IRR và thời gian hoàn vốn.
+- Đánh giá rủi ro tỷ giá giao dịch, chuyển đổi và kinh tế, rồi xây dựng phương án nhiều lớp gồm vay nội địa, hợp đồng kỳ hạn, quyền chọn và phòng hộ giá lúa mì.
+H: Thẩm định đầu tư và quyết định mua lại
+P: Theo các giả định của mô hình, thương vụ tạo ra NPV khoảng SGD4.93 triệu, IRR 25.06%, thời gian hoàn vốn 4.68 năm và WACC 7.13%.
+P: NPV dương cùng mức IRR cao hơn hẳn chi phí vốn ủng hộ khuyến nghị thực hiện thương vụ. Kết quả chỉ vững khi kỳ vọng tỷ giá theo PPP và chiến lược phòng hộ phái sinh được triển khai hiệu quả để giảm rủi ro tỷ giá bất lợi.
+H: Bài học
+P: Lập ngân sách vốn quốc tế đòi hỏi kết hợp giả định PPP, ước tính chi phí vốn và quản trị rủi ro tỷ giá. Qua dự án, tôi hiểu rõ hơn rằng công cụ phái sinh không tách rời định giá mà gắn trực tiếp với việc bảo vệ dòng tiền dự kiến và ổn định NPV của khoản đầu tư khi tiền tệ biến động.
+I: Bảng chấm điểm có trọng số các yếu tố rủi ro chính trị của Việt Nam. || Đánh giá rủi ro chính trị cho khoản đầu tư đề xuất.
+I: Bảng chấm điểm có trọng số các yếu tố rủi ro tài chính của Việt Nam. || Đánh giá rủi ro tài chính gồm lãi suất, lạm phát và tỷ giá.
+I: Bảng rủi ro quốc gia tổng hợp với điểm trọng số chung 3.24. || Đánh giá rủi ro quốc gia tổng hợp dùng trong thẩm định đầu tư.
+I: Bảng so sánh khoảng lãi suất cho vay doanh nghiệp của năm ngân hàng Việt Nam. || Mức lãi vay nội địa tham chiếu cho phân tích tài trợ vốn.
+I: Phép tính chi phí vốn bình quân gia quyền của Olam Agri. || WACC theo mô hình là 7.13 phần trăm.
+I: Bảng dự báo tỷ giá VND trên SGD từ 2026 đến 2036. || Dữ liệu dự báo VND/SGD dựa trên PPP.
+I: Biểu đồ đường tỷ giá VND trên SGD quá khứ và dự báo với khoảng tin cậy 95 phần trăm. || Dự báo tỷ giá và khoảng bất định.
+I: Biểu đồ cột chồng khấu hao dự kiến của nhà xưởng và máy móc từ 2026 đến 2035. || Lịch khấu hao dùng trong mô hình ngân sách vốn.
+## governance-economic-growth | Quản trị và tăng trưởng kinh tế: Phân tích thực nghiệm | Kinh tế lượng cơ bản, Bài tập 2: Dự án thực nghiệm, DI 79, Dự án cá nhân, Nộp ngày 20/12/2024
+L: Hiệu quả quản trị và chất lượng thể chế gắn chặt với phát triển kinh tế, nhưng mối quan hệ này có thể khác nhau giữa nước phát triển và đang phát triển. Dùng 224 quan sát từ các khu vực 5, 6 và 7 của Ngân hàng Thế giới, nhiệm vụ là tìm hiểu chất lượng quản trị, đầu tư nước ngoài, nguồn thu từ tài nguyên và dân số liên quan thế nào đến GDP bình quân đầu người, và xây dựng một mô hình có cơ sở thực nghiệm bằng R.
+H: Việc tôi làm
+- Tổng quan các nghiên cứu gần đây để xác lập mối quan hệ kỳ vọng và câu hỏi nghiên cứu.
+- Chuẩn bị bộ dữ liệu 224 quan sát trong R và khảo sát bằng thống kê mô tả và phân tích tương quan.
+- Xây dựng bốn mô hình OLS, từ hồi quy đơn đến mô hình có trạng thái phát triển và hiệu ứng tương tác.
+- So sánh các mô hình bằng ý nghĩa thống kê, R² hiệu chỉnh, sai số phần dư, đa cộng tuyến và cách diễn giải kinh tế.
+H: Kết quả và hàm ý
+P: Mô hình 4 được chọn, với R² là 0.888 và R² hiệu chỉnh là 0.885. Hiệu quả chính phủ, đầu tư nước ngoài ròng và nguồn thu từ tài nguyên có quan hệ dương có ý nghĩa thống kê với GDP bình quân đầu người, còn dân số có quan hệ âm có ý nghĩa thống kê. Kết quả tương tác gợi ý rằng quan hệ giữa hiệu quả chính phủ và GDP bình quân đầu người yếu hơn ở nhóm nước đang phát triển.
+H: Bài học
+P: Dự án này là bước ngoặt trong cách tôi làm việc thực nghiệm. Tôi chuyển từ chỗ chỉ áp dụng kỹ thuật kinh tế lượng sang chủ động nghĩ cách đặt câu hỏi nghiên cứu, xây mô hình quanh câu hỏi đó và diễn giải kết quả một cách có ý nghĩa.
+P: Tôi cũng ý thức rõ hơn về giới hạn của những gì mô hình có thể nói. OLS giúp nhận ra các mối liên hệ mạnh, nhưng tôi học cách thận trọng khi diễn giải chúng như quan hệ nhân quả.
+I: Phương trình và sai số chuẩn của ba mô hình OLS đầu tiên. || Quá trình đi từ OLS đơn biến đến đa biến.
+I: Phương trình, dạng hồi quy, hệ số và sai số chuẩn của Mô hình 4. || Mô hình được chọn, gồm trạng thái phát triển và hiệu ứng tương tác.
+## xau-usd-forecasting | Dự báo XAU/USD đến 2027 theo các kịch bản đứt gãy cấu trúc | ECON1267 Dự báo và phân tích định lượng, Bài đánh giá 3, HD 94.6, Dự án cá nhân, Nộp ngày 17/09/2025, Tỷ trọng 40%
+L: Vai trò của vàng như tài sản trú ẩn và dự trữ của ngân hàng trung ương khiến đợt tăng giá mạnh 2024-25 trở nên quan trọng với phân bổ dự trữ và kế hoạch rủi ro tài chính. Nhiệm vụ là dự báo XAU/USD theo tháng từ tháng 10/2025 đến tháng 9/2027 bằng 189 quan sát từ tháng 1/2010 đến tháng 9/2025, so sánh các mô hình trong R, và chuyển dự báo thành các kịch bản phục vụ quyết định.
+H: Việc tôi làm
+- Chẩn đoán xu hướng, tính mùa vụ, tính không dừng và điểm ngoại lai bằng STL, ACF/PACF, KPSS và Box-Cox.
+- Kiểm định và so sánh các mô hình cơ sở, SARIMA, STL-ARIMA và NNAR trên tập giữ lại theo tỷ lệ 80:20, dùng RMSE, MAE và MAPE.
+- Đưa ra dự báo NNAR 24 tháng với khoảng dự báo 80% và 95%.
+- Thử các kịch bản đứt gãy cấu trúc tạm thời và kéo dài.
+H: Kết quả dự báo và cách dùng để ra quyết định
+P: Mô hình NNAR có sai số trên tập giữ lại thấp nhất (RMSE 213.9, MAE 179.6 và MAPE 13.1%), dự báo vàng từ USD 3,691.52 mỗi ounce vào tháng 10/2025 lên USD 4,043.75 vào tháng 9/2027, và USD 4,125.95 trong kịch bản thay đổi kéo dài.
+P: Với ngân hàng trung ương và quỹ đầu tư quốc gia, các dự báo không quay về trung bình này ủng hộ việc chuyển từ quy tắc phân bổ cố định sang chiến lược dự trữ linh hoạt theo kịch bản, cho phép tích lũy dần mà vẫn giữ đệm thanh khoản trước rủi ro đảo chiều.
+H: Bài học
+P: Dự án này thay đổi cách tôi nghĩ về dự báo. Ban đầu tôi tập trung tìm mô hình "tốt nhất" theo chỉ số chính xác, nhưng rồi nhận ra kết quả đẹp trên giấy không đồng nghĩa với hữu ích trong thực tế. Tôi phải học cách lùi lại và hỏi mô hình có cư xử hợp lý ngoài mẫu hay không, và dải bất định có thực sự có ý nghĩa cho việc ra quyết định hay không.
+P: Quan trọng nhất, tôi xem dự báo không phải là đưa ra một đáp án duy nhất mà là dựng nên một dải tương lai hợp lý. Thay đổi đó giúp tôi thoải mái hơn với sự bất định và cẩn thận hơn khi diễn giải kết quả trong chính sách hay đầu tư thực tế.
+I: Biểu đồ phân phối giá XAU/USD theo tháng từ 2010 đến 2025. || Phân phối các quan sát giá vàng theo tháng trong quá khứ.
+I: Các biểu đồ chuỗi thời gian, chuỗi con theo mùa và phân rã STL của XAU/USD. || Chẩn đoán xu hướng, mùa vụ và phần dư.
+I: Các bảng chẩn đoán phần dư của bốn mô hình dự báo giá vàng cơ sở. || Kiểm tra phần dư của nhóm mô hình cơ sở.
+I: Biểu đồ dự báo XAU/USD 24 tháng với khoảng dự báo 80 và 95 phần trăm. || Hình 14: dự báo 24 tháng với khoảng 80% và 95%.
+I: Chuỗi phần dư NNAR, biểu đồ tự tương quan, phân phối phần dư và kết quả kiểm định Ljung-Box. || Chẩn đoán phần dư NNAR và kiểm định Ljung-Box.
+## kale-beverages | Kale Beverages: Điểm ngọt trong thị trường chua | ECON1576 Trò chơi chiến lược trong kinh doanh, Bài tập 2, HD 82, Dự án nhóm, Nộp ngày 19/12/2025, Tỷ trọng 15%
+L: Tình huống đặt Kale Beverages vào thị trường Qatar mô phỏng năm 2026, nơi thuế đường theo bậc đang thay đổi động lực định giá và đổi công thức của các hãng nước ngọt có ga. Là bên thách thức nhỏ hơn so với BeviCorp dẫn đầu thị trường, Kale phải quyết định giảm giá, bảo vệ biên lợi nhuận hay đẩy nhanh đổi công thức, dù có rủi ro về lòng trung thành và khẩu vị của người tiêu dùng. Nhiệm vụ là mô hình hóa tương tác cạnh tranh và đề xuất phương án 12 tháng cho Cola, Cam, Chanh và Cam quýt.
+H: Việc tôi làm
+- Xác định người chơi, chiến lược và phần thưởng cho các quyết định về giá, đổi công thức và quy cách đóng gói.
+- Áp dụng các khái niệm như cân bằng Nash, Thế lưỡng nan của người tù và phản ứng tốt nhất để mô hình hóa giá và tương tác chiến lược giữa hai hãng.
+- Dùng cây trò chơi tuần tự và ước tính độ co giãn để đưa ra đề xuất cho từng sản phẩm.
+H: Đề xuất chiến lược và hàm ý
+P: Mô hình ban đầu cho thấy Kale nên giữ giá trong khi BeviCorp đổi công thức. Khi tính đến sự phản đối của người tiêu dùng và rủi ro khẩu vị, cân bằng dịch sang việc cả hai cùng đổi công thức chậm hơn. Vì vậy tôi đề xuất cùng tồn tại thay vì chiến tranh giá: ưu tiên đổi công thức có chọn lọc cho Cola và Cam, chiến lược kết hợp cho Chanh, và hoãn đổi công thức cho Cam quýt.
+H: Bài học
+P: Dự án này thay đổi cách tôi nghĩ về quyết định cạnh tranh. Tôi học được rằng không thể đánh giá một hành động chiến lược tách khỏi phản ứng có thể có của đối thủ: cùng một lần giảm giá hay đổi công thức có thể tạo ra hoặc phá hủy giá trị tùy theo cấu trúc phần thưởng.
+P: Khó nhất là lượng hóa phần thưởng: dùng dữ liệu thị trường thật để dựng ma trận bằng số, và ước tính có phê phán những giá trị hợp lý cho các kịch bản không xuất hiện trực tiếp ngoài đời. Việc này đòi hỏi ước tính thay đổi về nhu cầu, thị phần và khả năng sinh lời từ dữ liệu thị trường hiện tại.
+I: Ma trận phần thưởng của Kale và BeviCorp cho chiến lược giá và đổi công thức. || Ma trận phần thưởng ban đầu và các ứng viên cân bằng Nash.
+I: Cây trò chơi tuần tự cho lựa chọn giá và đổi công thức của Kale và BeviCorp. || Phản ứng cạnh tranh nhìn theo trò chơi tuần tự.
+I: Phương pháp tính phần thưởng khi BeviCorp đổi công thức nhanh hoặc chậm và Kale chọn mức giá. || Phương pháp lượng hóa phần thưởng chiến lược khi kết quả thị trường bất định.
+I: Ma trận phần thưởng định tính cho phá giá, bảo vệ biên lợi nhuận và đổi công thức. || Chiều tác động kỳ vọng của từng tổ hợp chiến lược.
+I: Ma trận phần thưởng điều chỉnh của Kale và BeviCorp với tỷ lệ chiến lược hỗn hợp. || Cân bằng điều chỉnh sau khi tính đến phản ứng của người tiêu dùng và rủi ro khẩu vị.
+## gamified-trading-apps | Ứng dụng giao dịch kiểu trò chơi và hành vi nhà đầu tư trẻ | Kinh tế học hành vi, Bài tập 2: Ứng dụng hiểu biết hành vi, Dự án nhóm, Tỷ trọng 30%, Nộp ngày 06/05/2026, HD 80 (80/100)
+L: Ứng dụng giao dịch kiểu trò chơi dùng thông báo, phần thưởng, bảng xếp hạng và phản hồi nhanh để việc đầu tư hấp dẫn hơn, nhưng những tính năng này cũng có thể khiến nhà đầu tư Việt Nam trẻ và ít kinh nghiệm giao dịch quá mức. Dự án xem xét vì sao nhà đầu tư 18-25 tuổi có thể lệch khỏi hành vi đầu tư hợp lý, đồng thời yêu cầu áp dụng lý thuyết hành vi, đề xuất cách kiểm chứng hành vi và thiết kế một can thiệp khả thi, có nêu giới hạn và cân nhắc đạo đức.
+H: Việc tôi làm
+- Xác định hai điểm lệch khỏi hành vi hợp lý: giao dịch quá mức do thông báo thúc giục, và dựa vào lợi nhuận hiển thị trên bảng xếp hạng.
+- Áp dụng khung giá trị Schwartz, thiên kiến sẵn có và thiên lệch hiện tại để giải thích việc tìm cái mới, thể hiện vị thế, FOMO và tâm lý bầy đàn.
+- Thiết kế thử nghiệm ngẫu nhiên phân tầng kéo dài hai tuần để xác định tác động nhân quả của ứng dụng kiểu trò chơi lên hành vi giao dịch.
+- Xây dựng can thiệp hiển thị tóm tắt danh mục trước khi đặt lệnh, và đánh giá sự mệt mỏi vì bị nhắc, động cơ của nền tảng và phúc lợi nhà đầu tư.
+H: Can thiệp đề xuất và cách dùng để ra quyết định
+P: Dự án đề xuất thử nghiệm bản tóm tắt danh mục trước khi cân nhắc triển khai toàn bộ. Trước khi xác nhận lệnh, nhà đầu tư sẽ thấy lệnh đó thay đổi lợi nhuận kỳ vọng, beta danh mục, độ biến động và phân bổ tài sản ra sao, rồi chọn tiếp tục hoặc hủy. Can thiệp này nhằm ngắt quyết định bốc đồng và đặt từng lệnh vào bức tranh danh mục chung.
+H: Bài học
+P: Ngoài giả định con người kinh tế hợp lý, kinh tế học hành vi thừa nhận rằng con người thường chịu ảnh hưởng của thiên kiến nhận thức và không phải lúc nào cũng hành động hợp lý. Dự án buộc tôi nhìn từ góc khác, vượt ra ngoài các giả định kinh tế thông thường và suy nghĩ phản biện hơn khi đánh giá cách cá nhân thực sự ra quyết định tài chính.
+I: Trang trình chiếu đối chiếu lý thuyết kinh tế truyền thống với phân tích hành vi về quyết định của nhà đầu tư. || Vì sao phân tích hành vi có thể giải thích việc giao dịch không hoàn toàn hợp lý.
+I: Trang trình chiếu khung giá trị Schwartz nối sự cởi mở với thay đổi và hành vi giao dịch kiểu trò chơi. || Khung giá trị văn hóa giải thích sức hút của giao diện kiểu trò chơi.
+I: Trang trình chiếu hệ thống tư duy kép so sánh suy nghĩ nhanh theo cảm xúc với suy nghĩ chậm có nỗ lực. || Cơ chế tư duy kép nối yếu tố trò chơi với phản ứng giao dịch tức thì.
+I: Bảng hỏi hồ sơ nhà đầu tư và ví dụ phân bổ danh mục dùng để phân tầng nghiên cứu. || Bảng hỏi khẩu vị rủi ro giúp cân bằng các nhóm thử nghiệm.
+I: Sơ đồ thử nghiệm ngẫu nhiên có đối chứng, phân tầng nhà đầu tư theo rủi ro vào nhóm ứng dụng trung tính và nhóm kiểu trò chơi. || Thử nghiệm ngẫu nhiên phân tầng hai tuần được đề xuất.
+I: Can thiệp tóm tắt danh mục so sánh phân bổ, lợi nhuận kỳ vọng, beta và độ lệch chuẩn trước và sau lệnh dự định. || Lời nhắc tóm tắt danh mục trước lệnh được đề xuất.
+## antibiotic-dispensing-vietnam | Giảm bán kháng sinh không đơn tại Việt Nam | Kinh tế học hành vi, Bài tập 3: Thách thức ngành và nghiên cứu tình huống hành vi, Dự án cá nhân, Tỷ trọng 50%, Nộp ngày 24/05/2026, DI 79 (79/100)
+L: Việt Nam đã mở rộng bảo hiểm y tế và tăng cường cam kết chống kháng kháng sinh, nhưng việc bán kháng sinh không đơn vẫn ăn sâu trong hoạt động nhà thuốc cộng đồng. Dự án cá nhân này yêu cầu xem xét vấn đề ở cấp hệ thống và cấp các bên liên quan, áp dụng lý thuyết hành vi, thiết kế một can thiệp khả thi và một thử nghiệm thực địa.
+H: Việc tôi làm
+- Phân tích kết quả sức khỏe, độ bao phủ bảo hiểm, chi tiêu tiền túi và xu hướng dùng thuốc.
+- Lập sơ đồ động cơ của bệnh nhân và nhà thuốc, tập trung vào tâm lý sợ mất mát, lợi thế thông tin, cầu do bên bán tạo ra và chuẩn mực nghề nghiệp của dược sĩ.
+- Thiết kế Lời nhắc giải trình khi bán kháng sinh và một thử nghiệm ngẫu nhiên phân tầng kéo dài một năm, so sánh với nhóm đối chứng hoạt động bình thường ở cả nhà thuốc chuỗi và nhà thuốc độc lập.
+- Đánh giá việc tuân thủ đối phó, lý do ghi cho có, doanh số bị chuyển sang nơi khác, rủi ro đạo đức và giới hạn khi chỉ tác động vào bên bán mà không xử lý nhu cầu của bệnh nhân.
+H: Quyết định quản lý kháng sinh được đề xuất
+P: Dự án đề xuất thử nghiệm Lời nhắc giải trình trước khi cân nhắc áp dụng rộng hơn. Khi nhân viên nhà thuốc định bán kháng sinh mà không có đơn được ghi nhận, hệ thống sẽ hỏi tình trạng đơn thuốc, nhóm triệu chứng, hướng xử lý không dùng kháng sinh hoặc giới thiệu đi khám, và một lý do bằng văn bản có thể kiểm tra lại.
+P: Việc áp dụng sẽ tùy vào chuyện thử nghiệm có giảm bán kháng sinh không đơn mà không dẫn đến ghi chép cho có, giao dịch ngầm hay chuyển sang kênh bán khác hay không. Vì thử nghiệm mới được đề xuất chứ chưa thực hiện, dự án không đưa ra khẳng định nhân quả nào về hiệu quả.
+H: Bài học
+P: Tôi học được rằng tiến bộ về bao phủ y tế và quy định ở cấp quốc gia có thể che khuất những thất bại hành vi tại điểm phục vụ. Phân tích mạnh nhất khi bên liên quan trọng tâm, cơ chế hành vi, can thiệp và thước đo kết quả ăn khớp với nhau: vì dược sĩ là đối tượng can thiệp, điểm tham chiếu thương mại, chuẩn mực nghề nghiệp và lợi thế thông tin của họ cần được chú ý nhiều hơn so với chỉ xét thiên kiến của bệnh nhân.
+I: Biểu đồ cột cho thấy tỷ lệ tử vong trẻ sơ sinh và trẻ dưới năm tuổi tại Việt Nam giảm từ 1981 đến 2021. || Bối cảnh sức khỏe dài hạn của Việt Nam.
+I: Sơ đồ các bên liên quan với động lực hành vi, hệ thống y tế, quản lý và thương mại của việc dùng kháng sinh không đơn tại nhà thuốc bán lẻ Việt Nam. || Sơ đồ các bên liên quan và hệ thống hành vi của việc bán kháng sinh không đơn.
+I: Bảng so sánh việc tư vấn của dược sĩ và bán kháng sinh ở thành thị và nông thôn. || Bằng chứng thực nghiệm về tư vấn và bán thuốc.
+I: Giao diện mẫu của Lời nhắc giải trình kháng sinh gồm tình trạng đơn, triệu chứng, giới thiệu đi khám và lý do bằng văn bản. || Lời nhắc giải trình khi bán kháng sinh được đề xuất.
+I: Bảng khung EAST mô tả cách can thiệp trở nên dễ, hấp dẫn, mang tính xã hội và đúng lúc. || Khung EAST áp dụng cho can thiệp đề xuất.
+I: Lịch trình của thử nghiệm ngẫu nhiên một năm, từ khảo sát ban đầu đến thu thập dữ liệu theo dõi. || Lịch trình thử nghiệm thực địa được đề xuất; thử nghiệm chưa được thực hiện.
+## quantvn | Bot giao dịch phá vỡ theo đà cho hợp đồng tương lai VN30 | QuantVN, Cuộc thi giao dịch định lượng, Ngày 02/06/2026, Được trao học bổng 20% học phí khóa học
+L: QuantVN tổ chức cuộc thi chiến lược giao dịch với học bổng khóa học từ 20% đến 100%. Cho cuộc thi, tôi viết bằng Python một bot phá vỡ theo đà kiểu CTA cho giá hợp đồng tương lai VN30 kỳ hạn một tháng. Chiến lược được thiết kế để nhận ra các cú phá vỡ có hướng, đồng thời lọc tín hiệu theo xu hướng, khối lượng giao dịch và biến động của thị trường.
+H: Việc tôi làm
+- Xử lý, làm sạch và biến đổi dữ liệu hợp đồng tương lai VN30 bằng Python, rồi tạo các chỉ báo để phát tín hiệu giao dịch.
+- Dùng MA50 và MA200 để xác định xu hướng dài hạn, và đỉnh đáy Donchian 20 kỳ để phát hiện phá vỡ.
+- Xây dựng quy trình backtest, ngoài mẫu và mô phỏng trực tiếp để đánh giá hiệu quả sau phí.
+H: Hiệu quả chiến lược và kết quả cuộc thi
+P: Kiểm định ngoài mẫu sau phí cho lợi nhuận ước tính mỗi năm 13.47%, mức sụt giảm tối đa -9.29% và hệ số Sharpe 1.45. Trong khi đó, bảng kết quả backtest rộng hơn ghi nhận hệ số Sharpe 1.18.
+P: Với kết quả này, tôi nhận học bổng 20% học phí khóa học của QuantVN.
+H: Bài học
+P: Qua cuộc thi, tôi vững hơn trong việc xử lý và lọc dữ liệu thị trường bằng Python, gồm làm sạch, biến đổi dữ liệu và tạo đặc trưng cho tín hiệu giao dịch. Xây dựng quy trình bằng Python giúp tôi biến ý tưởng giao dịch thành luật có cấu trúc, kiểm chứng được và lặp lại được.
+P: Nhìn chung, trải nghiệm này củng cố kỹ năng Python từ đầu đến cuối cho phân tích dữ liệu thị trường và đánh giá chiến lược, giúp tôi ra quyết định định lượng dựa trên bằng chứng nhiều hơn.
+I: Danh sách đủ điều kiện học bổng QuantVN 2026, ghi tác giả thuộc RMIT Hà Nội với học bổng 20 phần trăm. || Danh sách học bổng QuantVN 2026 ghi nhận học bổng 20 phần trăm học phí.
+I: Bảng điều khiển chiến lược QuantVN với kết quả quá khứ, ngoài mẫu và giao dịch giả lập sau phí. || Bảng hiệu quả chiến lược, tách riêng kết quả quá khứ và ngoài mẫu.
+I: Bảng chi tiết của QuantVN ghi lợi nhuận ngoài mẫu 13.47 phần trăm mỗi năm, sụt giảm tối đa âm 9.29 phần trăm và Sharpe 1.45 sau phí. || Chỉ số ngoài mẫu sau phí và bảng hiệu quả tổng thể.
