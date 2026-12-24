@@ -11,7 +11,7 @@ with sync_playwright() as p:
     g.evaluate(go, ['#market', .5]); time.sleep(1); g.screenshot(path=o + '/f_a.png')
     for w in (1024, 1100, 1241, 1280, 1366, 1440):
         g.set_viewport_size({'width': w, 'height': 720}); time.sleep(.2); print(w, 'rules to P&L gap', g.evaluate("Math.round(document.querySelector('#rules li:last-child b').getBoundingClientRect().right < document.querySelector('.pnl').getBoundingClientRect().left || document.querySelector('.bot').getBoundingClientRect().bottom <= document.querySelector('.pnl').getBoundingClientRect().top)") and 'ok')
-    g.set_viewport_size({'width': 1280, 'height': 720}); g.evaluate(go, ['#contact', .95]); time.sleep(2); g.screenshot(path=o + '/f_b.png')
+    g.set_viewport_size({'width': 1280, 'height': 720}); g.evaluate(go, ['#hire', .95]); time.sleep(2); g.screenshot(path=o + '/f_b.png')
     print('dashes in page text', g.evaluate("(document.querySelector('main').innerText.match(/[\\u2013\\u2014]/g)||[]).length"))
     print('missing images', g.evaluate("Promise.all([...document.querySelectorAll('main img')].map(i=>{i.loading='eager';return i.decode().then(()=>0,()=>i.src)})).then(a=>a.filter(Boolean))"))
     b.close(); b = p.chromium.launch(args=['--disable-gpu', '--disable-3d-apis'])

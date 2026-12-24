@@ -6,7 +6,7 @@ import stores from './data/stores.json';
 import charts from './data/charts.json';
 import portrait from './data/portrait.json';
 import { BARS, SNAP } from './market.js';
-import { createGeo, LIGHT, HN, CITY, MID, mapAt } from './geo.js';
+import { createGeo, LIGHT, HN, CITY, MID, mapAt, dayable, setDay } from './geo.js';
 import { createSatellite, createCryostat } from './models.js';
 
 const N = stores.lc.length;
@@ -18,6 +18,9 @@ const smooth = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 const rand = (i, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
 
 export const GROUND = ['#0b2a26', '#103c34', '#0c312c', '#14493c', '#0f3a37', '#0b3036', '#1a4a3b', '#e4ebe1', '#0a2421'];
+// the website's two themes: dark stays dark all the way, light is the same day in pale mint
+export const GROUNDS = { dark: GROUND.map((c, i) => (i === 7 ? '#0c2f2a' : c)), light: ['#e6efe3', '#dbe9dd', '#e2ece0', '#d6e6d6', '#e0eae2', '#dce8e6', '#e4ecd9', '#eaf1e7', '#dfeadf'] };
+const TONES = { dark: ['#e9f0e3', '#f5c842', '#6fa08c', '#2c6a5a', '#173f3c', '#4f9682', '#5aa28f'], light: ['#1b5043', '#e6a812', '#5c9482', '#a4c2b3', '#bed0c5', '#3f8a76', '#86b0a0'] };
 
 // ---------- formations: each returns { p, s, c } typed arrays
 const blank = () => ({ p: new Float32Array(N * 3), s: new Float32Array(N * 3), c: new Float32Array(N * 3) });
@@ -200,11 +203,13 @@ const CAMS = (compact) => [
   () => [[0, 2.5, 14], [0, 2, 0], [0, 0], 8],
   (h) => [[mix(-6, -0.4, smooth(clamp(h * 1.5))), 3.3, mix(9.5, 13.2, smooth(clamp(h * 1.5)))], [0, 3.05, 0], [compact ? 0 : -0.2, compact ? 0.17 : -0.03], compact ? 6.8 : 14.6],
 ];
+// on the website the nameplate stands beside the portrait (desktop) or in front of it (phones)
+const HERO_CAM = (compact) => (h) => (compact ? [[-1.4 + h, 2.3, 13], [0, 1, 0], [0, 0.045], 11.5] : [[-2.2 + h * 1.6, 2.2 + h, 13], [0, 1, 0], [-0.215, 0.135], 21.5]);
 const LIVE_CAM = (compact) => (h) => compact ? [[3.3 + mix(-1, 0.6, h), 3, 13], [3.3, 2.1, 0], [0, 0.262], 6.5] : [[mix(-4.2, 3.4, h), mix(3.4, 2.6, h), 13], [0, 2.15, 0], [0.122, -0.012], 18.6];
-const Q_CAM = (compact) => (h) => { const a = mix(-0.95, 0.75, h), d = mix(compact ? 11 : 7.2, compact ? 14.5 : 13.6, smooth(clamp(h * 1.5))); return [[Math.sin(a) * d, mix(0.75, 4.6, smooth(h)), Math.cos(a) * d], [0, mix(1.7, 2.75, smooth(clamp(h * 1.5))), 0], [compact ? 0 : -0.15, compact ? 0.15 : -0.02], compact ? 6.4 : 9.5]; };
+const Q_CAM = (compact, site) => (h) => { const a = mix(-0.95, 0.75, h), d = mix(compact ? 11 : 7.2, compact ? 14.5 : 13.6, smooth(clamp(h * 1.5))); return [[Math.sin(a) * d, mix(0.75, 4.6, smooth(h)), Math.cos(a) * d], [0, mix(1.7, 2.75, smooth(clamp(h * 1.5))), 0], [compact ? 0 : -0.15, compact ? (site ? 0.215 : 0.15) : -0.02], compact ? (site ? 7.6 : 6.4) : 9.5]; };
 const FILM_CAM = (h) => [[mix(-7, 3.2, h), mix(1.6, 3, h), mix(9.5, 12.5, h)], [mix(1.4, 0, h), 2.15, 0], [0, 0.085], mix(11, 14.6, h)];
 
-export async function createWorld(canvas, { dpr = 1, preserve = false, photo } = {}) {
+export async function createWorld(canvas, { dpr = 1, preserve = false, photo, site = false } = {}) {
   await document.fonts.load('900 100px "Archivo Variable"').catch(() => {});
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: preserve, powerPreference: 'high-performance' });
   renderer.setPixelRatio(dpr);
@@ -235,6 +240,7 @@ export async function createWorld(canvas, { dpr = 1, preserve = false, photo } =
 
   const earth = await createGeo(renderer.capabilities.getMaxAnisotropy()), sat = createSatellite(scene.environment), cryo = createCryostat(scene.environment);
   scene.add(earth.group, sat.group, sat.beam, cryo.group);
+  for (const o of [sat.beam, cryo.group]) o.traverse((n) => { if (n.material?.isShaderMaterial && !n.material.uniforms.uDay) dayable(n.material); });
 
   // curtains of light under the backtest and the gold price, and the simulated paths above the histogram
   const curtain = (pts, z, top) => {
@@ -248,6 +254,7 @@ export async function createWorld(canvas, { dpr = 1, preserve = false, photo } =
   const e0 = charts.equity, g0 = charts.gold;
   const cBot = curtain(e0.map((v, i) => [(i / (e0.length - 1) - 0.5) * BOT_W, botY(Math.max(0, v))]), 0.62, '#6fc0a6');
   const cGold = [curtain(Array.from({ length: 189 }, (_, m) => [m * GU - GW / 2, goldY(g0[Math.round((m / 188) * (g0.length - 1))])]), 0.74, '#7dbfa4')];
+  const pathMat = (o) => dayable(new THREE.ShaderMaterial(o));
   const path = (() => { // each path is a random walk that ends in a real bar of the histogram
     const h = charts.hist, sum = h.reduce((a, b) => a + b), P = [], V = [], C = [], K = 260, S = 44; let acc = 0, b = 0;
     for (let k = 0; k < K; k++) {
@@ -257,7 +264,7 @@ export async function createWorld(canvas, { dpr = 1, preserve = false, photo } =
       for (let j = 0; j < S; j++) { P.push(...at2(j), ...at2(j + 1)); V.push(j / S, rand(k, 9), (j + 1) / S, rand(k, 9)); const c = b < 3 ? 1 : 0; C.push(c, c); }
     }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3)); g.setAttribute('aV', new THREE.BufferAttribute(new Float32Array(V), 2)); g.setAttribute('aC', new THREE.BufferAttribute(new Float32Array(C), 1));
-    const m = new THREE.LineSegments(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, ...LIGHT, uniforms: { uA: { value: 0 }, uT: { value: 0 }, uK: { value: 0 } }, vertexShader: 'attribute vec2 aV; attribute float aC; varying vec2 v; varying float c; void main(){ v = aV; c = aC; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    const m = new THREE.LineSegments(g, pathMat({ transparent: true, depthWrite: false, ...LIGHT, uniforms: { uA: { value: 0 }, uT: { value: 0 }, uK: { value: 0 } }, vertexShader: 'attribute vec2 aV; attribute float aC; varying vec2 v; varying float c; void main(){ v = aV; c = aC; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
       fragmentShader: 'uniform float uA,uT,uK; varying vec2 v; varying float c; void main(){ float g = uK*1.5-v.y*.5; if (v.x > g) discard; float p = fract(v.x-uT*.35+v.y*9.); float head = pow(1.-p,18.)+exp(-(g-v.x)*26.)*step(uK,.98); vec3 k = mix(vec3(.62,.86,.76),vec3(1.,.72,.12),c); gl_FragColor = vec4(k*(mix(.13,.4,c)+head*.8)*uA*mix(.35,1.,v.x),1.);\n#include <colorspace_fragment>\n}' }));
     m.frustumCulled = false; m.renderOrder = 3; m.visible = false; scene.add(m); return m;
   })();
@@ -279,17 +286,22 @@ export async function createWorld(canvas, { dpr = 1, preserve = false, photo } =
   }
 
   const LIVE = blank(), MIXED = blank(), QF = blank(), BASE = blank();
-  let compact = null, F = [], cams = [], liveCam = null, qCam = null, W = 1, H = 1;
+  let compact = null, F = [], cams = [], liveCam = null, qCam = null, heroCam = null, bright = false, W = 1, H = 1;
   const ROUND = [0, 0, 1, 1, 1, 1, 1, 1, 0, 0];
   const seed = new Float32Array(N * 3).map((_, i) => rand(i, 7));
   function resize(w, h) {
     W = w; H = h; renderer.setSize(w, h, false); camera.aspect = w / h;
     const c = w / h < 0.95;
     if (c !== compact) {
-      compact = c; cams = CAMS(c); liveCam = LIVE_CAM(c); qCam = Q_CAM(c);
-      F = [scatter(), nameplate(c), map(), city(), disc(), hist(), bot(), goldF(), burst(), face()];
+      compact = c; cams = CAMS(c); liveCam = LIVE_CAM(c); qCam = Q_CAM(c, site); heroCam = HERO_CAM(c); build();
     }
     last = '';
+  }
+  function build() { F = [scatter(), nameplate(compact && !site), map(), city(), disc(), hist(), bot(), goldF(), burst(), face()]; }
+  function setTheme(name) {
+    [PALE, GOLD, MOSS, DEEP, COAL, BOOK, FALL].forEach((c, i) => c.set(TONES[name][i])); bright = name === 'light'; setDay(bright);
+    marks.material.color.set(bright ? '#b97f00' : '#f5c842'); cBot.material.uniforms.uC.value.set(bright ? '#2f8a72' : '#6fc0a6'); cGold[0].material.uniforms.uC.value.set(bright ? '#2f8a72' : '#7dbfa4');
+    floorMat.color.set(bright ?'#3f6a5b' : '#02110f'); if (compact !== null) build(); last = '';
   }
 
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3(), tgt = new THREE.Vector3();
@@ -297,7 +309,9 @@ export async function createWorld(canvas, { dpr = 1, preserve = false, photo } =
   let last = '';
 
   // f: formation progress, -1 (scattered) .. 8 (portrait). hold: progress inside each scene.
-  function render({ f, hold = [], t = 0, px = 0, py = 0, idle = true, market = null, live = 0, liveHold = 0, quantum = null, q: qk = 0, qHold = 0, film = false, cam = null }) {
+  function render({ f, hold = [], t = 0, px = 0, py = 0, idle = true, market = null, live = 0, liveHold = 0, quantum = null, q: qk = 0, qHold = 0, film = false, cam = null, side = 0 }) {
+    // where the pointer touches the plane the letters stand on
+    let mx = px * 5.6, my = 1.2 - py * 2.2; if (site && f < 0.6) { pv.set(px, -py, 0.5).unproject(camera).sub(camera.position); const k = -camera.position.z / pv.z; mx = camera.position.x + pv.x * k; my = camera.position.y + pv.y * k; }
     const g = clamp(f + 1, 0, F.length - 1), a = Math.min(F.length - 2, Math.floor(g)), b = a + 1, k = g - a;
     // while the market is on, the backtest ridge (formation 6) is replaced by live tiles
     const near = a === 6 || b === 6, trading = market && live > 0 && near, qOn = quantum && qk > 0 && near, over = trading || qOn;
@@ -335,7 +349,7 @@ export async function createWorld(canvas, { dpr = 1, preserve = false, photo } =
         if (arc > 0.001) { const pinch = 1 - arc * 0.35; sc.y = mix(sc.y, Math.min(sc.y, 0.16), arc); sc.multiplyScalar(pinch); }
         if (ripple) {
           const amt = 1 - Math.abs(g - 1) * 2;
-          const d = Math.hypot(v.x - px * 5.6, v.y - (1.2 - py * 2.2));
+          const d = Math.hypot(v.x - mx, v.y - my);
           v.z += amt * (Math.sin(v.x * 1.3 + t * 1.1) * 0.05 + Math.exp(-d * d * 1.6) * 0.75 + Math.pow(Math.max(0, Math.sin(t * 0.8 + s0 * 90)), 30) * 0.5);
         }
         if (arc > 0.001) { e.set(arc * (s1 - 0.5) * 5, arc * (s2 - 0.5) * 5, arc * (s0 - 0.5) * 3); q.setFromEuler(e); } else q.identity();
@@ -383,7 +397,8 @@ export async function createWorld(canvas, { dpr = 1, preserve = false, photo } =
     // on very wide, short windows the wall steps back so it still fits between the text and the controls
     const short = (c) => (compact ? c : [c[0], c[1], c[2], c[3] * Math.max(1, camera.aspect / 1.8)]);
     const lc = trading ? fitted(short((film ? FILM_CAM : liveCam)(liveHold))) : null, qc = qOn ? fitted(qCam(qHold)) : null, lk = smooth(clamp(live)), qq = smooth(clamp(qk)), blend = (p) => p.map((x, i) => { const y = qc ? mix(x, qc[i], qq) : x; return lc ? mix(y, lc[i], lk) : y; });
-    const P = over && a === 6 ? blend(fitted(ca)) : fitted(lift(ca, a)), Q = over && b === 6 ? blend(fitted(cb)) : fitted(lift(cb, b)), c = P.map((x, i) => mix(x, Q[i], ck));
+    const hero = (n, c) => (n === 1 && side > 0 ? ((h) => fitted(c).map((x, i) => mix(x, h[i], side)))(fitted(short(heroCam(hold[0] || 0)))) : fitted(lift(c, n)));
+    const P = over && a === 6 ? blend(fitted(ca)) : hero(a, ca), Q = over && b === 6 ? blend(fitted(cb)) : hero(b, cb), c = P.map((x, i) => mix(x, Q[i], ck));
     camera.position.set(c[0] + px * 0.5, Math.max(0.35, c[1] - py * 0.3), c[2]); tgt.set(c[3], c[4], c[5]);
     camera.fov = FOV; camera.setViewOffset(W, H, c[6] * W, c[7] * H, W, H);
     if (cam) { camera.position.set(...cam.p); tgt.set(...cam.t); camera.fov = cam.fov || FOV; camera.setViewOffset(W, H, (cam.s?.[0] || 0) * W, (cam.s?.[1] || 0) * H, W, H); } // the opening film flies its own camera
@@ -394,13 +409,13 @@ export async function createWorld(canvas, { dpr = 1, preserve = false, photo } =
     sun.target.position.set(c[3], 0, 0);
     sun.position.set(c[3] + Math.sin(az) * Math.cos(el) * 26, Math.sin(el) * 26, Math.cos(az) * Math.cos(el) * 26);
     sun.color.copy(warm).lerp(noon, Math.sin(day * Math.PI)); sun.intensity = 2.55;
-    floorMat.opacity = mix(0.5, 0.14, clamp(1 - Math.abs(f - 7)));
+    floorMat.opacity = bright ? 0.3 : mix(0.5, 0.14, clamp(1 - Math.abs(f - 7)));
     renderer.render(scene, camera);
   }
 
   const pv = new THREE.Vector3();
   const project = (x, y, z) => { pv.set(x, y, z).project(camera); return [(pv.x * 0.5 + 0.5) * W, (-pv.y * 0.5 + 0.5) * H, pv.z < 1]; };
-  return { resize, render, project, get compact() { return compact; }, dispose: () => renderer.dispose() };
+  return { resize, render, project, setTheme, get compact() { return compact; }, dispose: () => renderer.dispose() };
 }
 
 const at = (lon, lat, h) => { const [x, z] = mapAt(lon, lat); return [x, h, z]; };

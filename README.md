@@ -7,7 +7,9 @@ npm run dev
 ```
 Then open the address it prints. `npm run build` writes the finished site to `dist/`. Upload that whole folder to any static host.
 
-The opening film plays once per visit. Add `?fast` to the address to go straight to the page.
+The opening film plays on every load. Browsers block sound until the visitor has touched the page, so on a first visit the film may start silent and the first tap, click or key turns the music on.
+
+Address options: `?fast` goes straight to the page, `?lang=vi` (`en`, `vi`, `ko`, `zh`, `ja`) and `?theme=light` pick a language and a theme.
 
 ## Change things
 | What | Where |
@@ -22,7 +24,20 @@ The opening film plays once per visit. Add `?fast` to the address to go straight
 | Quantum simulation | `src/quantum.js` |
 | Simulated market and the bot's rules | `src/market.js` |
 | Market panel | `src/floor.js` |
+| The strategy section | `src/replay.js` (drawing), `src/strategy.js` (rules) |
+| Contact form | `src/form.js` |
+| Logo and tab icon | `public/logo.svg`, and the same mark in the header of `index.html` |
+| Hero portrait (cut out, transparent) | `public/img/hieu.webp` |
+| Colours of the 3D scenes in each theme | `GROUNDS` and `TONES` in `src/world.js` |
 | CV | replace `public/CV-Le-Minh-Hieu.pdf` |
+
+## Languages
+English lives in `index.html` and `src/content.js`. The other languages are in `src/i18n/*.js`; elements are linked by `data-t="key"`. Project write-ups are translated in `tools/i18n/*.txt`.
+
+After changing Korean, Chinese or Japanese text, or any project translation, run `python tools/build_i18n.py FONT_FOLDER`. It rebuilds `src/data/projects.*.json` and cuts the Noto Sans fonts (open licence, from Google Fonts) down to the characters in use. A character that is missing from the cut font falls back to a system font.
+
+## Contact form
+The form checks its fields but is **not connected**. It says so and offers a prepared email instead. To connect it, set `SEND` at the top of `src/form.js`.
 
 ## Opening film and project videos
 Everything is drawn by code. Rendering needs `ffmpeg`, and Python with `numpy` and `scipy`.
@@ -38,7 +53,10 @@ Preview with `npm run film:studio`. Render everything with `npm run film` (about
 The cut times are written in both `film/Intro.jsx` and `film/score.py`. Change them together.
 
 ## The simulated market
-Prices come from simulated traders matching orders, not from a data feed. Entry rules follow the VN30 project: MA50 against MA200, a 20-bar breakout, and volume and volatility filters. The exit (10-bar channel) and the filter limits were chosen for this demo. Test it with `node tools/test_market.mjs`. Add `?seed=8` to the address to replay one market.
+Prices come from simulated traders matching orders, not from a data feed. The bot follows `strategy.py` in [quantvn-vn-markets](https://github.com/HieuLe080705/quantvn-vn-markets): EMA50 against EMA200, a 20-bar breakout, volume above its 20-bar mean, ATR below 3% of price, and an exit on the 10-bar channel or EMA50. Test it with `node tools/test_market.mjs`. Add `?seed=8` to the address to replay one market.
+
+## The strategy section
+`src/strategy.js` is a port of `gen_position()` from the same file, run on a seeded price series, because VN30 data needs a private API key. The transaction fee (0.027 points) comes from the repository's backtest; its overnight fee is left out, as the series has no dates. The simulated market trends by design, so its result says nothing about real returns.
 
 ## The quantum section
 An exact simulation of a quantum walk on seven qubits (64 positions and one coin), run in the browser. Market momentum tilts the coin, a measurement picks one of the 64 moves, and the simulated quantum trader holds one contract that way until the next measurement. It is a concept made for this site. It does not claim a trading edge. Test it with `node tools/test_quantum.mjs`.

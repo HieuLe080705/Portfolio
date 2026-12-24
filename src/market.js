@@ -60,16 +60,19 @@ export function createMarket(seed = 7, warm = 280) {
   const snap = () => { const c = Math.round(v), q = new Uint16Array(SNAP * 2 + 1); for (const [p, x] of bids) { const i = p - c + SNAP; if (i >= 0 && i < q.length) q[i] = x; } for (const [p, x] of asks) { const i = p - c + SNAP; if (i >= 0 && i < q.length) q[i] = x; } return { base: c - SNAP, q }; };
   const mean = (k, f, end = bars.length) => { let t = 0; for (let i = end - k; i < end; i++) t += f(bars[i], i); return t / k; };
 
+  let e50 = null, e200 = null;
   function think() {
+    // the rules of strategy.py in github.com/HieuLe080705/quantvn-vn-markets
+    const c = bars[bars.length - 1]; e50 = e50 === null ? c.c : e50 + (c.c - e50) * (2 / 51); e200 = e200 === null ? c.c : e200 + (c.c - e200) * (2 / 201);
     if (bars.length < 201) return;
-    const c = bars[bars.length - 1], m50 = mean(50, (b) => b.c), m200 = mean(200, (b) => b.c), prev = bars.slice(-21, -1);
-    rules.hi = Math.max(...prev.map((b) => b.h)); rules.lo = Math.min(...prev.map((b) => b.l));
-    const range = (b) => b.h - b.l, atr = mean(14, range), norm = mean(100, range);
-    rules.trend = Math.sign(m50 - m200); rules.breakout = c.c > rules.hi ? 1 : c.c < rules.lo ? -1 : 0;
-    rules.volume = c.v > mean(20, (b) => b.v, bars.length - 1); rules.volatility = atr > norm * 0.6 && atr < norm * 2;
-    const exit = bars.slice(-11, -1), lo10 = Math.min(...exit.map((b) => b.l)), hi10 = Math.max(...exit.map((b) => b.h));
-    if ((bot.pos > 0 && c.c < lo10) || (bot.pos < 0 && c.c > hi10)) order(bot, -Math.sign(bot.pos), Math.abs(bot.pos), 'bot');
-    if (!bot.pos && rules.breakout && rules.breakout === rules.trend && rules.volume && rules.volatility) order(bot, rules.breakout, 1, 'bot');
+    const prev = bars.slice(-21, -1); rules.hi = Math.max(...prev.map((b) => b.h)); rules.lo = Math.min(...prev.map((b) => b.l));
+    const atr = mean(14, (b, i) => Math.max(b.h, bars[i - 1].c) - Math.min(b.l, bars[i - 1].c));
+    rules.trend = Math.sign(e50 - e200); rules.breakout = c.c > rules.hi ? 1 : c.c < rules.lo ? -1 : 0;
+    rules.volume = c.v > mean(20, (b) => b.v); rules.volatility = atr / c.c < 0.03;
+    if (bot.pos) {
+      const exit = bars.slice(-11, -1), lo10 = Math.min(...exit.map((b) => b.l)), hi10 = Math.max(...exit.map((b) => b.h));
+      if (bot.pos > 0 ? c.c < lo10 || c.c < e50 : c.c > hi10 || c.c > e50) order(bot, -Math.sign(bot.pos), Math.abs(bot.pos), 'bot');
+    } else if (rules.breakout && rules.breakout === rules.trend && (c.c - e50) * rules.trend > 0 && rules.volume && rules.volatility) order(bot, rules.breakout, 1, 'bot');
   }
 
   function step() {

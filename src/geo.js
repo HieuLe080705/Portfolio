@@ -21,7 +21,19 @@ const GOLD = new THREE.Color('#f5c842'), PALE = new THREE.Color('#e9f0e3'), TEAL
 const COMMON = 'uniform float uT, uAlpha;';
 // light is added to the picture and never to the canvas alpha, so it also brightens the page behind the canvas
 export const LIGHT = { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor };
-const glow = (o) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, ...LIGHT, side: THREE.DoubleSide, ...o });
+// On a light page added light would vanish, so in the light theme the same shaders print ink instead: brightness becomes opacity.
+export const uDay = { value: 0 }, DAYABLE = [];
+const ink = (night) => `if (uDay > .5) { vec3 inkc = max(gl_FragColor.rgb, 0.); float inka = max(inkc.r, max(inkc.g, inkc.b)), inks = inka > 0. ? 1. - min(inkc.r, min(inkc.g, inkc.b))/inka : 0.; vec3 inkh = inka > 0. ? inkc/inka : inkc;
+          float inko = min(inka*1.5, 1.); gl_FragColor = linearToOutputTexel(vec4(mix(vec3(.012,.09,.07), inkh*vec3(.62,.4,.3), smoothstep(.45,.8,inks)), 1.)); gl_FragColor = vec4(gl_FragColor.rgb*inko, inko); }${night}`;
+export const dayable = (m) => {
+  const inc = '#include <colorspace_fragment>', f = m.fragmentShader; m.uniforms.uDay = uDay; DAYABLE.push(m);
+  m.fragmentShader = 'uniform float uDay;\n' + (f.includes(inc) ? f.replace(inc, ink(' else { gl_FragColor = linearToOutputTexel(gl_FragColor); }')) : f.replace(/\}\s*$/, `${ink('')} }`)); return m;
+};
+export function setDay(on) {
+  uDay.value = on ? 1 : 0;
+  for (const m of DAYABLE) Object.assign(m, on ? { blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor } : LIGHT);
+}
+const glow = (o) => dayable(new THREE.ShaderMaterial({ transparent: true, depthWrite: false, ...LIGHT, side: THREE.DoubleSide, ...o }));
 
 export async function createGeo(maxAniso = 8) {
   const L = new THREE.TextureLoader(), [tR, tS, tD] = await Promise.all([relief, shape, day].map((u) => L.loadAsync(u)));
@@ -32,10 +44,10 @@ export async function createGeo(maxAniso = 8) {
   const [ax, az] = U(WIN.x0, WIN.y1), [bx, bz] = U(WIN.x1, WIN.y0);
   const land = new THREE.PlaneGeometry(bx - ax, bz - az, 300, 330).rotateX(-Math.PI / 2).translate((ax + bx) / 2, 0, (az + bz) / 2);
   const terrain = new THREE.Mesh(land, new THREE.ShaderMaterial({
-    transparent: true, uniforms: { ...u, tR: { value: tR }, tS: { value: tS }, tD: { value: tD }, uPale: { value: PALE }, uGold: { value: GOLD } },
+    transparent: true, uniforms: { ...u, tR: { value: tR }, tS: { value: tS }, tD: { value: tD }, uPale: { value: PALE }, uGold: { value: GOLD }, uDay },
     vertexShader: `uniform sampler2D tS; varying vec2 vUv; varying vec3 vP; varying float vH;
       void main(){ vUv = uv; vec4 s = texture2D(tS, uv); vH = s.r*s.r; vec3 p = position; p.y += vH*${HILL.toFixed(2)}; vP = p; gl_Position = projectionMatrix*modelViewMatrix*vec4(p,1.); }`,
-    fragmentShader: `uniform sampler2D tR, tS, tD; uniform float uT, uScan, uAlpha; uniform vec3 uPale, uGold; varying vec2 vUv; varying vec3 vP; varying float vH;
+    fragmentShader: `uniform sampler2D tR, tS, tD; uniform float uT, uScan, uAlpha, uDay; uniform vec3 uPale, uGold; varying vec2 vUv; varying vec3 vP; varying float vH;
       void main(){
         vec3 s = texture2D(tS, vUv).rgb; float vn = smoothstep(.492,.508,s.g), ld = smoothstep(.488,.512,s.b);
         float rl = texture2D(tR, vec2(vUv.x*.5, vUv.y)).r, li = texture2D(tR, vec2(.5+vUv.x*.5, vUv.y)).r;
@@ -58,6 +70,12 @@ export async function createGeo(maxAniso = 8) {
         vec3 c = mix(photo*mix(.5,1.,vn), after, done);
         float e = (s.g-.5)*64., rim = exp(-e*e*1.1); c += uPale*rim*mix(.12,.62,done);
         c += (uPale*.8+uGold*.25)*exp(-abs(d)*34.)*mix(.4,1.4,ld) + vec3(.1,.45,.38)*exp(-max(-d,0.)*2.6)*step(d,0.)*.32*mix(.3,1.,vn);
+        if (uDay > .5) { // printed map: pale sea, shaded green land, dark contours and coast
+          vec3 seaL = vec3(.6,.74,.69) + vec3(.1)*(rl-.5), nearL = vec3(.5,.62,.55)*(.55+rl*.8);
+          vec3 landL = mix(vec3(.2,.42,.31), vec3(.72,.78,.6), smoothstep(.1,.9,m))*(.4+sh*1.25); landL = mix(landL, vec3(.03,.15,.11), line*smoothstep(.03,.1,vH)*.4);
+          vec3 dayC = mix(mix(nearL, seaL, 1.-ld) - vec3(.09,.07,.07)*grid*(1.-ld), landL, vn); dayC = mix(dayC, vec3(.5,.24,.01), clamp(pow(li,1.7)*vn, 0., .75));
+          c = mix(mix(seaL, photo*1.7+vec3(.04), ld), dayC, done); c = mix(c, vec3(.02,.12,.09), rim*mix(.15,.8,done)); c = mix(c, vec3(.75,.42,.02), exp(-abs(d)*34.)*mix(.3,.9,ld));
+        }
         vec2 q = (vUv-vec2(.36,.5))/vec2(.66,.52); float a = (1.-smoothstep(.5,.96,length(q)))*smoothstep(0.,.07,vUv.x)*smoothstep(0.,.07,vUv.y); a = max(a*.92, vn);
         gl_FragColor = vec4(c, a*uAlpha);
         #include <colorspace_fragment>
@@ -136,11 +154,11 @@ export async function createGeo(maxAniso = 8) {
   const P = (r) => { const o = []; for (let i = 0; i < r.length; i += 2) o.push(new THREE.Vector2(r[i] * 1e-5 * KLON, r[i + 1] * 1e-5)); return o; };
   const shapes = geo.water.map(([o, ...h]) => { const s = new THREE.Shape(P(o)); s.holes = h.map((x) => new THREE.Path(P(x))); return s; });
   const water = new THREE.Mesh(new THREE.ShapeGeometry(shapes).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, uniforms: { ...u, uRoad },
+    transparent: true, depthWrite: false, uniforms: { ...u, uRoad, uDay },
     vertexShader: 'varying vec2 vP; varying vec3 vW; void main(){ vP = position.xz; vec4 w = modelMatrix*vec4(position,1.); w.y += .001; vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }',
-    fragmentShader: `uniform float uT, uRoad; varying vec2 vP; varying vec3 vW; void main(){ float d = length(vP); vec3 v = normalize(cameraPosition-vW);
+    fragmentShader: `uniform float uT, uRoad, uDay; varying vec2 vP; varying vec3 vW; void main(){ float d = length(vP); vec3 v = normalize(cameraPosition-vW);
         vec2 q = vP*46.; float n = sin(q.x*5.+q.y*9.+uT*.8)*sin(q.y*7.-q.x*4.-uT*.6)+.5*sin(q.x*17.-uT*1.3+q.y*13.); float glint = pow(max(0.,n*.5+.3), 7.);
-        vec3 c = mix(vec3(.012,.1,.115), vec3(.06,.24,.25), pow(1.-max(v.y,0.),2.)) + vec3(.5,.62,.5)*glint*.16; gl_FragColor = vec4(c, .92*smoothstep(0.,.05,uRoad*.36-d)*(1.-smoothstep(.2,.31,d)));
+        vec3 c = mix(vec3(.012,.1,.115), vec3(.06,.24,.25), pow(1.-max(v.y,0.),2.)) + vec3(.5,.62,.5)*glint*.16; if (uDay > .5) c = vec3(.36,.6,.57) + vec3(.4)*glint*.3; gl_FragColor = vec4(c, .92*smoothstep(0.,.05,uRoad*.36-d)*(1.-smoothstep(.2,.31,d)));
         #include <colorspace_fragment>
       }`,
   }));

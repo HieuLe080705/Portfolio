@@ -10,7 +10,7 @@
 <meta property="og:description" content="Equity valuation, risk and quantitative research, told in one continuous 3D shot.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="./og.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%230b2a26' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23f5c842' d='M1 4h1v3H1zM3 2h1v5H3zM5 1h1v6H5z'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="./logo.svg">
 <script>/* runs before the first paint: saved theme, and the film on every load */try{var h=document.documentElement,q=new URLSearchParams(location.search),m;try{m=localStorage.getItem('theme')}catch(e){}m=q.get('theme')||m;if(m==='light')h.dataset.theme='light';if(!q.has('fast')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('gated')}catch(e){}</script>
 </head>
 <body>
@@ -24,12 +24,13 @@
 <div class="numerals" aria-hidden="true">
   <b data-n="3">56%</b><b data-n="4">4.21%</b><b data-n="5">13.47%</b>
 </div>
+<div id="me" aria-hidden="true"><i class="sun"></i><img src="./img/hieu.webp" width="800" height="1230" alt="" fetchpriority="high"></div>
 <canvas id="world" aria-hidden="true"></canvas>
 <div id="labels" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
 <header class="bar">
-  <a class="mark" href="#top" data-t="name">Le Minh Hieu</a>
+  <a class="mark" href="#top"><svg class="logo" viewBox="8 9 32 30" aria-hidden="true"><path pathLength="1" d="M14.500 17v17M26.500 12.500V34h8"/><path pathLength="1" class="up" d="M14.500 28.500l12-8"/></svg><span data-t="name">Le Minh Hieu</span></a>
   <nav class="links-d" aria-label="Main" data-ta="aria-label:nav.label">
     <a href="#cases" data-t="nav.cases">Cases</a><a href="#market" data-t="nav.market">Market</a><a href="#work" data-t="nav.work">Projects</a><a href="#people" data-t="nav.people">Experience</a><a href="#contact" data-t="nav.contact">Contact</a>
   </nav>
@@ -39,7 +40,7 @@
     <ul id="langs" class="langs" hidden></ul>
   </div>
   <button class="round" id="theme" aria-label="Switch between light and dark" data-ta="aria-label:theme"><i data-i="sun"></i><i data-i="moon"></i></button>
-  <button class="btn solid small" data-open="sheet" data-t="sheet">Tear sheet</button>
+  <button class="btn small" data-open="sheet"><span data-t="sheet">Tear sheet</span></button>
   <button class="round burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu" data-ta="aria-label:menu"><i></i><i></i><i></i></button>
   <i class="prog" aria-hidden="true"><i id="daybar"></i></i>
 </header>
@@ -49,16 +50,17 @@
     <a href="#cases" data-t="nav.cases">Cases</a><a href="#market" data-t="nav.market">Market</a><a href="#work" data-t="nav.work">Projects</a><a href="#people" data-t="nav.people">Experience</a><a href="#contact" data-t="nav.contact">Contact</a>
   </nav>
   <div class="langs row" role="group" aria-label="Change language" data-ta="aria-label:lang"></div>
-  <div class="foot"><button class="btn line" data-open="sheet" data-t="sheet">Tear sheet</button><a class="btn line" href="./CV-Le-Minh-Hieu.pdf" target="_blank" rel="noopener" data-t="cv">Open CV</a></div>
+  <div class="foot"><button class="btn" data-open="sheet"><span data-t="sheet">Tear sheet</span><i class="orb" data-i="file"></i></button><a class="btn" href="./CV-Le-Minh-Hieu.pdf" target="_blank" rel="noopener"><span data-t="cv">Open CV</span><i class="orb" data-i="out"></i></a></div>
 </div>
 
 <main id="top">
   <section class="scene hero" data-s="0">
     <div class="pin">
       <div class="copy">
-        <h1><span class="vh" data-t="name">Le Minh Hieu</span><span data-t="hero.h">I turn data into investment cases.</span></h1>
+        <h1 class="name">Hieu Le</h1>
+        <p class="big" data-t="hero.h">I turn data into investment cases.</p>
         <p data-t="hero.p">Final-year Finance and Economics student at RMIT Hanoi. CFA Level I passed. Aiming for equity research and investment banking.</p>
-        <div class="acts"><button class="btn solid" data-open="film" data-t="film">Watch the film</button><button class="btn line" data-open="sheet" data-t="sheet">Tear sheet</button></div>
+        <div class="acts"><button class="btn solid" data-open="film"><span data-t="film">Watch the film</span><i class="orb" data-i="play"></i></button><button class="btn" data-open="sheet"><span data-t="sheet">Tear sheet</span><i class="orb" data-i="file"></i></button></div>
       </div>
     </div>
   </section>
@@ -110,7 +112,7 @@
       <h2 id="qt-h" data-t="q.h">64 futures, held at once.</h2>
       <p data-t="q.p">A quantum walk reads the market, weighs 64 next moves, then measures one.</p>
       <dl aria-hidden="true"><div><dt data-t="q.a">Chance of a rise</dt><dd id="qup">50%</dd></div><div><dt data-t="q.b">Last measurement</dt><dd id="qmove" data-t="q.wait">waiting</dd></div></dl>
-      <div class="acts"><button class="btn line" id="measure" data-t="q.btn">Measure now</button></div>
+      <div class="acts"><button class="btn" id="measure"><span data-t="q.btn">Measure now</span><i class="orb" data-i="atom"></i></button></div>
       <small data-t="q.n">Seven simulated qubits, calculated in your browser. A concept made for this site, not a trading edge.</small>
     </div></div>
   </section>
@@ -126,7 +128,7 @@
       <div class="desk">
         <div class="bot"><h3><span data-t="m.bot">My bot:</span> <span id="botpos">flat</span></h3><ul id="rules"><li><span data-t="m.r1">Trend</span><b></b></li><li><span data-t="m.r2">20-bar breakout</span><b></b></li><li><span data-t="m.r3">Volume</span><b></b></li><li><span data-t="m.r4">Volatility</span><b></b></li></ul></div>
         <dl class="pnl"><div><dt data-t="m.p1">Bot, points</dt><dd id="botpnl">0.0</dd></div><div><dt data-t="m.p2">Quantum</dt><dd id="qpnl">0.0</dd></div><div><dt data-t="m.p3">You</dt><dd id="youpnl">0.0</dd></div></dl>
-        <div class="trade"><div><button class="btn line" data-trade="-1"><span data-t="m.sell">Sell</span> <span id="bidpx"></span></button><button class="btn solid" data-trade="1"><span data-t="m.buy">Buy</span> <span id="askpx"></span></button></div>
+        <div class="trade"><div><button class="btn" data-trade="-1"><span data-t="m.sell">Sell</span> <span id="bidpx"></span></button><button class="btn solid" data-trade="1"><span data-t="m.buy">Buy</span> <span id="askpx"></span></button></div>
         <div class="tools"><button data-close-pos data-t="m.close">Close position</button><button data-shock data-t="m.shock">Add a price shock</button><button id="play">Pause</button></div><p id="told" role="status"></p></div>
         <small data-t="m.n">Simulated prices, no real money. This market trends by design, so a profit here proves nothing.</small>
       </div>
@@ -149,6 +151,23 @@
         </div>
       </div>
       <div class="more"><h3 data-t="w.more">Economics, strategy and client work</h3><ul id="rows"></ul></div>
+    </section>
+
+    <section class="replay" id="strategy" aria-labelledby="st-h">
+      <div class="stage">
+        <canvas role="img" aria-label="Moving candle chart with the 20-bar channel, two moving averages and the trades of the strategy" data-ta="aria-label:st.alt"></canvas>
+        <div class="say">
+          <h2 id="st-h" data-t="st.h">My rules, checked bar by bar.</h2>
+          <p data-t="st.p">strategy.py from my QuantVN repository runs here. Scroll to move time; a line lights up when it is true.</p>
+        </div>
+        <div class="code" aria-hidden="true"></div>
+        <div class="ctl">
+          <dl><div><dt data-t="st.pos">Position</dt><dd id="st-pos">flat</dd></div><div><dt data-t="st.pnl">Points after fees</dt><dd id="st-pnl">0.0</dd></div><div><dt data-t="st.tr">Trades</dt><dd id="st-tr">0</dd></div></dl>
+          <label class="slide"><span><span data-t="st.win">Breakout window</span> <b id="st-win-v">20 bars</b></span><input type="range" id="st-win" min="8" max="60" value="20"></label>
+          <div class="acts"><button class="btn" id="st-new"><span data-t="st.new">New market</span><i class="orb" data-i="again"></i></button><a class="btn" href="https://github.com/HieuLe080705/quantvn-vn-markets/blob/main/strategy.py" target="_blank" rel="noopener"><span data-t="st.code">Read the code</span><i class="orb" data-i="github"></i></a></div>
+          <small data-t="st.n">Simulated prices that trend by design, so a profit here proves nothing. The library is by QuantVN, the strategy file is mine.</small>
+        </div>
+      </div>
     </section>
 
     <section class="people" id="people" aria-labelledby="people-h">
@@ -176,7 +195,7 @@
     <div class="pin"><div class="copy left">
       <h2 data-t="c.h">Hiring in equity research or investment banking?</h2>
       <p data-t="c.p">I graduate in January 2027.</p>
-      <div class="acts"><a class="btn solid" href="#contact" data-t="cta">Get in touch</a><a class="btn line" href="./CV-Le-Minh-Hieu.pdf" target="_blank" rel="noopener" data-t="cv">Open CV</a></div>
+      <div class="acts"><a class="btn solid" href="#contact"><span data-t="cta">Get in touch</span><i class="orb" data-i="right"></i></a><a class="btn" href="./CV-Le-Minh-Hieu.pdf" target="_blank" rel="noopener"><span data-t="cv">Open CV</span><i class="orb" data-i="out"></i></a></div>
     </div></div>
   </section>
 </main>
@@ -194,12 +213,11 @@
     </ul>
     <h3 data-t="ct.ask">Interested in working together?</h3>
     <p data-t="ct.p">I am looking for a role in equity research or investment banking, and I am happy to talk about any project on this page.</p>
-    <div class="acts"><a class="btn line" href="./CV-Le-Minh-Hieu.pdf" download data-t="ct.cv">Download CV</a><a class="btn line" href="https://www.linkedin.com/in/l%C3%AA-hi%E1%BA%BFu-0890b4291/" target="_blank" rel="noopener">LinkedIn</a><a class="btn line" href="mailto:hieule080705@gmail.com" data-t="ct.mail">Email me</a></div>
+    <div class="acts"><a class="btn" href="./CV-Le-Minh-Hieu.pdf" download><span data-t="ct.cv">Download CV</span><i class="orb" data-i="down"></i></a><a class="btn" href="https://www.linkedin.com/in/l%C3%AA-hi%E1%BA%BFu-0890b4291/" target="_blank" rel="noopener"><span>LinkedIn</span><i class="orb" data-i="linkedin"></i></a><a class="btn" href="mailto:hieule080705@gmail.com"><span data-t="ct.mail">Email me</span><i class="orb" data-i="mail"></i></a></div>
     <a class="up" href="#top"><i data-i="up"></i><span data-t="ct.up">Back to top</span></a>
   </div>
 
-  <form id="chat" novalidate aria-labelledby="f-h">
-    <i class="br"></i><i class="bl"></i>
+  <form id="chat" method="post" novalidate aria-labelledby="f-h">
     <h3 id="f-h" data-t="f.h">Schedule a chat</h3>
     <p class="sub" data-t="f.p">Book a 30-minute introductory call. I will reply by email.</p>
     <div class="field"><label for="f-name" data-t="f.name">Full name</label><input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Your name" data-ta="placeholder:f.name_"><small class="err" id="f-name-e"></small></div>
@@ -226,7 +244,8 @@
       </div>
       <small class="help" data-t="f.zone">Hanoi time, GMT+7</small>
     </fieldset>
-    <button class="btn solid send" type="submit"><span data-t="f.send">Send request</span><i data-i="right"></i></button>
+    <!-- disabled until the script takes over: without it, a plain submit would put these details in the page address -->
+    <button class="btn solid send" type="submit" disabled><span data-t="f.send">Send request</span><i class="orb" data-i="right"></i></button>
     <p class="status" id="f-status" role="status"></p>
   </form>
   <p class="sign" data-t="ct.sign">Le Minh Hieu. Finance and Economics, RMIT University Hanoi.</p>
@@ -234,7 +253,7 @@
 
 <aside class="dock" id="dock" aria-label="Get in touch" data-ta="aria-label:cta" inert>
   <span class="lead" data-t="dock.lead">Open to equity research and investment banking roles</span><span class="lead-m" data-t="dock.short">Let's connect</span>
-  <a class="btn solid pulse" href="#contact" data-t="cta">Get in touch</a>
+  <a class="btn solid pulse" href="#contact"><span data-t="cta">Get in touch</span></a>
   <button class="dx" id="dockx" aria-label="Close" data-ta="aria-label:close"><i data-i="x"></i></button>
 </aside>
 
@@ -255,7 +274,7 @@
     <section><h3 data-t="t.edu">Education</h3><p data-t="t.edu1"><b>RMIT University, Hanoi</b><br>Double major in Finance and Economics<br>October 2023 to January 2027 (expected). GPA 3.0 / 4.0</p><p data-t="t.edu2"><b>Lam Son Specialised School, Thanh Hóa</b><br>Mathematics. GPA 9.3 / 10</p>
     <h3 data-t="t.cert">Certificates</h3><p><span data-t="t.cert1">CFA Program Level I exam, passed March 2026</span><br><a href="https://edu.google.accredible.com/2d37f707-332d-453b-a61b-55f4abaa6eb3#acc.olbj976L" target="_blank" rel="noopener">Gemini Certified University Student</a><br>IELTS 7.0</p></section>
     <section><h3 data-t="t.skill">Skills</h3><p data-t="t.skill1">Financial statement analysis, financial modelling, quantitative risk analysis, equity valuation, backtesting</p><p>Python, R, Excel, Tableau, PowerPoint</p>
-    <h3 data-t="nav.contact">Contact</h3><p><a href="mailto:hieule080705@gmail.com">hieule080705@gmail.com</a><br><a href="tel:+84368766905">(+84) 368 766 905</a></p><a class="btn dark" href="./CV-Le-Minh-Hieu.pdf" target="_blank" rel="noopener" data-t="cv">Open CV</a></section>
+    <h3 data-t="nav.contact">Contact</h3><p><a href="mailto:hieule080705@gmail.com">hieule080705@gmail.com</a><br><a href="tel:+84368766905">(+84) 368 766 905</a></p><a class="btn" href="./CV-Le-Minh-Hieu.pdf" target="_blank" rel="noopener"><span data-t="cv">Open CV</span><i class="orb" data-i="out"></i></a></section>
   </div>
 </dialog>
 
