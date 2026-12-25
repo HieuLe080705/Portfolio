@@ -5,3 +5,7 @@ out
 source files/
 june_nguyen_showreel_2026*.mp4
 .wrangler
+
+# originals dropped in the folder: the pitch PDF prints other students' ID numbers
+/*.pdf
+/Ảnh*

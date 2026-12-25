@@ -1,5 +1,6 @@
 // English strings that JavaScript writes. The rest of the English copy lives in index.html and src/content.js.
 export default { ui: {
+    'pi.slide': 'Slide {n} of 17',
   'loops.on': 'Pause videos', 'loops.off': 'Play videos', 'st.bars': '{n} bars', 'st.long': 'long', 'st.short': 'short',
   'fl.flat': 'flat', 'fl.long': 'long {n}', 'fl.short': 'short {n}', 'fl.spread': 'Spread {n}', 'fl.bot': 'bot', 'fl.qt': 'qubit', 'fl.you': 'you', 'fl.buy': 'buy', 'fl.sell': 'sell',
   'fl.up': 'up', 'fl.down': 'down', 'fl.above': 'above', 'fl.below': 'below', 'fl.inside': 'inside', 'fl.high': 'high', 'fl.low': 'low', 'fl.in': 'in range', 'fl.out': 'out of range',

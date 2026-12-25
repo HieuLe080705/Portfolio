@@ -29,6 +29,10 @@ Address options: `?fast` goes straight to the page, `?lang=vi` (`en`, `vi`, `ko`
 | Contact form | `src/form.js` |
 | Logo and tab icon | `public/logo.svg`, and the same mark in the header of `index.html` |
 | Hero portrait (cut out, transparent) | `public/img/hieu.webp` |
+| New profile photo | `python tools/portrait.py PHOTO` (cuts it out and rewrites every copy) |
+| "What I do" and the three desks | `#desks` in `index.html`, `DESKS` in `src/content.js` |
+| Supersports section | `#pitch` in `index.html` |
+| Slides and team photo | `python tools/deck.py DECK.pdf TEAMPHOTO` (removes student ID numbers; check the pages it writes) |
 | Colours of the 3D scenes in each theme | `GROUNDS` and `TONES` in `src/world.js` |
 | CV | replace `public/CV-Le-Minh-Hieu.pdf` |
 
@@ -77,6 +81,8 @@ An exact simulation of a quantum walk on seven qubits (64 positions and one coin
 Stores, charts and project images. This overwrites `src/data` and the project images:
 
 `python tools/prepare_data.py "source files/index 4.html" "source files/kepler.gl.html"`
+
+It also writes the old profile photo back, so run `tools/portrait.py` again afterwards. The Wall Street photo (`public/img/wallstreet.webp`) is a CC0 picture from Wikimedia Commons.
 
 Map terrain, night lights, roads and water, from a folder of downloaded source files (listed at the top of the script):
 

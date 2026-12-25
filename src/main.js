@@ -11,7 +11,7 @@ import { icons } from './icons.js';
 import { createForm } from './form.js';
 import photo from './assets/portrait-crop.webp?inline'; // embedded, so it also loads when the page is opened from disk
 import projects from './data/projects.json';
-import { FEATURED, MORE, PRINCIPLES } from './content.js';
+import { FEATURED, MORE, PRINCIPLES, DESKS } from './content.js';
 
 gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -22,12 +22,13 @@ history.scrollRestoration = 'manual'; scrollTo(0, 0);
 const clean = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
 // a project in the current language; pictures and their sizes always come from the English file
+const cat = (desk) => `<small class="cat" data-t="d.n${desk}">${DESKS[desk - 1]}</small>`;
 const project = (id) => { const e = byId[id], l = lang.projects?.[id]; return l ? { ...e, ...l, images: e.images.map((m, i) => ({ ...m, ...l.images[i] })) } : e; };
 icons();
 
 // ---------- cards: built once, their words are filled in per language
-$('.track').insertAdjacentHTML('beforeend', FEATURED.map((p) => `<button class="panel" data-project="${p.id}" style="--pw:${p.w}px"><span class="shot"><video muted loop playsinline preload="none" width="1200" height="750" poster="./loop/${p.id}.webp" src="./loop/${p.id}.mp4" role="img"></video></span><span class="fact"><strong>${p.fig}</strong><span class="note"></span></span><footer><h3></h3><span class="mk"></span></footer></button>`).join(''));
-$('#rows').innerHTML = MORE.map((p) => `<li>${p.flat ? '<div class="row">' : `<button class="row" data-project="${p.id}">`}<b></b><span><span class="tx"></span><small></small></span>${p.flat ? '</div>' : '<i class="orb" data-i="right"></i></button>'}</li>`).join('');
+$('.track').insertAdjacentHTML('beforeend', FEATURED.map((p) => `<button class="panel" data-project="${p.id}" style="--pw:${p.w}px"><span class="shot"><video muted loop playsinline preload="none" width="1200" height="750" poster="./loop/${p.id}.webp" src="./loop/${p.id}.mp4" role="img"></video></span><span class="fact"><strong>${p.fig}</strong><span class="note"></span></span><footer><span class="name3">${cat(p.desk)}<h3></h3></span><span class="mk"></span></footer></button>`).join(''));
+$('#rows').innerHTML = MORE.map((p) => `<li>${p.flat ? '<div class="row">' : `<button class="row" data-project="${p.id}">`}<b></b><span><span class="tx"></span><span class="tags">${cat(p.desk)}<small></small></span></span>${p.flat ? '</div>' : '<i class="orb" data-i="right"></i></button>'}</li>`).join('');
 $('#principles').innerHTML = PRINCIPLES.map(() => '<details name="p"><summary></summary><p></p></details>').join('');
 icons($('#rows'));
 const lab = $('#labels'), tags = LABELS.map((l) => { const d = document.createElement('div'); d.className = `${l.left ? 'l' : ''} ${l.plain ? 'pl' : ''}`; d.append(document.createElement('b'), document.createElement('span')); lab.append(d); return d; });
@@ -35,7 +36,7 @@ let playing = !still;
 const words = () => {
   const d = lang.dict;
   $$('.panel').forEach((el, i) => { const p = FEATURED[i], [note, mark, see] = d.featured?.[p.id] || [p.note, p.mark, p.see]; $('.note', el).textContent = note; $('.mk', el).textContent = mark; $('video', el).setAttribute('aria-label', see); $('h3', el).textContent = project(p.id).title; });
-  $$('#rows .row').forEach((el, i) => { const p = MORE[i], [title, text, mark] = p.flat ? d.more?.flat || [p.title, p.text, p.mark] : [project(p.id).title, ...(d.more?.[p.id] || [p.text, p.mark])]; $('b', el).textContent = title; $('.tx', el).textContent = text; $('small', el).textContent = mark; });
+  $$('#rows .row').forEach((el, i) => { const p = MORE[i], [title, text, mark] = p.flat ? d.more?.flat || [p.title, p.text, p.mark] : [project(p.id).title, ...(d.more?.[p.id] || [p.text, p.mark])]; $('b', el).textContent = title; $('.tx', el).textContent = text; $('.tags small:last-child', el).textContent = mark; });
   $$('#principles details').forEach((el, i) => { const [a, b] = (d.principles || PRINCIPLES)[i]; el.firstChild.textContent = a; el.lastChild.textContent = b; });
   tags.forEach((el, i) => { const [a, b] = d.labels?.[i] || [LABELS[i].a, LABELS[i].b]; el.firstChild.textContent = a; el.lastChild.textContent = b; });
   $('#loops').textContent = t(playing ? 'loops.on' : 'loops.off'); $('#langcode').textContent = lang.code;
@@ -143,7 +144,15 @@ follow('#quantum', inn('top 85%'), 'top top', (p) => { fl.q = p; }); follow('#qu
 follow('#market', inn('top 75%'), 'top top', (p) => { fl.in = p; }); follow('#market', 'top top', out, (p) => { fl.hold = p; });
 const replay = createReplay($('#strategy'), still); follow('#strategy', 'top top', 'bottom bottom', (p) => replay.scrub(p));
 const room = createRoom($('#people'), still); follow('.rise', 'top top', 'bottom bottom', (p) => room.scrub(p));
-let covered = false, ending = false, scrolled = 0; const busy = [false, false, false];
+let covered = false, ending = false, scrolled = 0, past = false, shut = false; const busy = [false, false, false, false];
+// the desk overview is opaque: the portrait does not come back after it, and the 3D rests while it fills the screen
+follow('#desks', 'top top', 'max', (p) => { past = p > 0; }); follow('#desks', 'top top', 'bottom bottom', (p) => { shut = p > 0 && p < 1; });
+ScrollTrigger.create({ trigger: '#pitch', start: 'top 70%', end: 'bottom 30%', onToggle: (s) => { busy[3] = s.isActive; } });
+// the header says which desk you are on
+[['#cases', '#risk'], ['#risk', '#pitch'], ['#pitch', '#people'], ['#people', '#work'], ['#work', '#hire']].forEach(([from, to]) => {
+  const here = $$(`.links-d a[href="${from}"], .menu a[href="${from}"]`);
+  ScrollTrigger.create({ trigger: from, start: 'top 55%', endTrigger: to, end: 'top 55%', onToggle: (s) => here.forEach((a) => { if (s.isActive) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }) });
+});
 ScrollTrigger.create({ trigger: '#work', start: 'top 60%', endTrigger: '.more', end: 'top 60%', onToggle: (s) => { busy[0] = s.isActive && !phone.matches; } });
 ScrollTrigger.create({ trigger: '#strategy', start: 'top 70%', end: 'bottom 70%', onToggle: (s) => { busy[1] = s.isActive; } });
 ScrollTrigger.create({ trigger: '.rise', start: 'top 70%', end: 'bottom 70%', onToggle: (s) => { busy[2] = s.isActive; } });
@@ -159,7 +168,7 @@ const cut = (s) => {
   const parts = []; for (const { segment: x } of new Intl.Segmenter(lang.html, { granularity: 'word' }).segment(s)) { if (parts.length && (/^[\s\p{P}]+$/u.test(x) || /^[぀-ゟ]{1,3}$/.test(x))) parts[parts.length - 1] += x; else parts.push(x); } return [parts, ''];
 };
 if (!still) {
-  const heads = $$('.scene:not(.hero) h2, .lab h2, .floor .say h2, .intro h2, .more h3, .replay h2, .open h2, .contact h2').map((h) => ({ h, done: false }));
+  const heads = $$('.desks h2, .pitch h2, .scene:not(.hero) h2, .lab h2, .floor .say h2, .intro h2, .more h3, .replay h2, .open h2, .contact h2').map((h) => ({ h, done: false }));
   const split = (o) => { if (o.done) return; const s = o.h.textContent, [w, gap] = cut(s); o.h.setAttribute('aria-label', s); o.h.innerHTML = w.map((x) => `<span class="w" aria-hidden="true"><span>${clean(x)}</span></span>`).join(gap); gsap.set($$('.w > span', o.h), { yPercent: 115 }); };
   heads.forEach((o) => {
     const sc = o.h.closest('.scene, .lab, .floor, .rise'), late = () => (sc ? (phone.matches ? 'top 22%' : 'top 45%') : 'top 85%');
@@ -182,9 +191,22 @@ if (!still) {
     const end = +m[0].replace(/,/g, ''), dec = (m[0].split('.')[1] || '').length, o = { v: 0 }; el.style.minWidth = `${Math.ceil(el.offsetWidth)}px`;
     gsap.to(o, { v: end, duration: 1.3, ease: 'expo.out', onUpdate: () => { el.textContent = txt.replace(m[0], o.v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec })); }, onComplete: () => { el.textContent = txt; } });
   }), { threshold: 0.6 });
-  $$('.scene .copy dd:not([data-t]), .panel strong').forEach((el) => io.observe(el));
+  $$('.scene .copy dd:not([data-t]), .panel strong, .pitch dd:not([data-t]), .proof b:not([data-t])').forEach((el) => io.observe(el));
 }
 createForm($('#chat'));
+
+// ---------- the pitch: slides move sideways by swipe, arrow buttons or arrow keys; the podium rises when it is first seen
+{
+  const box = $('#slides'), n = 17;
+  box.innerHTML = Array.from({ length: n }, (_, i) => `<img src="./img/deck/${String(i + 1).padStart(2, '0')}.webp" width="1600" height="900" loading="lazy" decoding="async">`).join('');
+  const at = () => Math.round(box.scrollLeft / Math.max(1, box.clientWidth));
+  const say = () => { $('#slide-n').textContent = `${at() + 1} / ${n}`; };
+  box.addEventListener('scroll', say, { passive: true });
+  $$('[data-turn]').forEach((b) => b.addEventListener('click', () => { box.scrollTo({ left: ((at() + +b.dataset.turn + n) % n) * box.clientWidth, behavior: still ? 'auto' : 'smooth' }); }));
+  onLang(() => $$('img', box).forEach((im, i) => { im.alt = t('pi.slide', { n: i + 1 }); }));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.5 });
+  io.observe($('.podium'));
+}
 
 // ---------- the bar that offers contact
 const dock = { el: $('#dock'), on: false, off: false, show(on) { if (on === dock.on) return; dock.on = on; dock.el.classList.toggle('on', on); dock.el.inert = !on; } };
@@ -221,7 +243,7 @@ document.addEventListener('focusin', (e) => { const p = e.target.closest?.('.pin
   // the name is drawn in 3D and the words below it are page text, so the name is placed from the measured top of those words; the portrait fills what is left above
   let nameEnd = 0; const place = () => {
     if (!phone.matches) { nameEnd = 0; return false; }
-    const w = innerWidth, from = $('.bar').offsetHeight + 10, full = w * 1.5, end = Math.min($('.hero .copy').offsetTop - 16, from + full * 0.62 + w * 0.156); if (Math.abs(end - nameEnd) < 2) return false;
+    const w = innerWidth, from = $('.bar').offsetHeight + 10, full = w * 1.4, end = Math.min($('.hero .copy').offsetTop - 16, from + full * 0.62 + w * 0.156); if (Math.abs(end - nameEnd) < 2) return false;
     nameEnd = end; me.style.setProperty('--ph', `${Math.round(Math.min(full, Math.max(150, (end - w * 0.156 - from) / 0.62)))}px`); return true;
   };
   const wide = () => { tags.map((d) => d.offsetWidth).forEach((v, i) => { tags[i].wide = v; }); if (place()) world?.resize(sw, $('#world').clientHeight || sh, nameEnd); };
@@ -251,7 +273,7 @@ document.addEventListener('focusin', (e) => { const p = e.target.closest?.('.pin
     if (onFloor) floor.tick(dt); replay.tick(); room.tick(s);
     if (live + qk !== wasLive) { wasLive = live + qk; live5.forEach((el) => { el.style.setProperty('--live', live); el.style.setProperty('--q', qk); }); }
     // the portrait steps back as the camera leaves for orbit
-    const mo = clamp(1 - f * 2.4) * intro.me, key = `${mo.toFixed(3)}${f.toFixed(3)}`; if (me.dataset.k !== key) { me.dataset.k = key; me.style.opacity = clamp(mo * 1.6); me.style.visibility = mo > 0 ? 'visible' : 'hidden'; me.style.setProperty('--up', `${(1 - intro.me) * 16 + f * 14}vh`); me.style.setProperty('--grow', 0.6 + 0.4 * intro.me + f * 0.5); }
+    const mo = past ? 0 : clamp(1 - f * 2.4) * intro.me, key = `${mo.toFixed(3)}${f.toFixed(3)}`; if (me.dataset.k !== key) { me.dataset.k = key; me.style.opacity = clamp(mo * 1.6); me.style.visibility = mo > 0 ? 'visible' : 'hidden'; me.style.setProperty('--up', `${(1 - intro.me) * 16 + f * 14}vh`); me.style.setProperty('--grow', 0.6 + 0.4 * intro.me + f * 0.5); }
     // phones: every scene is a full-screen stage that fades in place
     pins.forEach((p) => {
       const o = !small ? 1 : p.q ? clamp(qk * 3 - 2) * clamp(1 - live * 3) * clamp(1 - (f - 5) * 3.6) : p.m ? clamp(live * 3 - 2) * clamp(1 - (f - 5) * 3.6) : clamp(1.3 - Math.abs(f - p.s) * 3.8) * (p.s === 5 ? clamp(1 - qk * 3) : 1);
@@ -263,7 +285,7 @@ document.addEventListener('focusin', (e) => { const p = e.target.closest?.('.pin
       if (o) { const w = small ? 76 : 62 + 4 * Math.round((still ? 30 : (f < n ? o * 14 : 14 + hold[n] * 34)) / 4); if (el.w !== w) { el.w = w; el.style.setProperty('--w', `${w}%`); } } // each new width lays out huge type again, so it moves in steps
     });
     if (!world) return;
-    const asleep = (f > 6.995 && f < 7.005) || covered; if (asleep !== dark) { dark = asleep; $('#world').style.visibility = lab.style.visibility = asleep ? 'hidden' : 'visible'; }
+    const asleep = (f > 6.995 && f < 7.005) || covered || shut; if (asleep !== dark) { dark = asleep; $('#world').style.visibility = lab.style.visibility = asleep ? 'hidden' : 'visible'; }
     if (asleep) return;
     ptr.x += (ptr.tx - ptr.x) * 0.06; ptr.y += (ptr.ty - ptr.y) * 0.06;
     world.render({ f: st, side: intro.side, hold: still ? hold.map((h, i) => (i === 8 ? 1 : 0.8)) : hold, t: s, px: still ? 0 : ptr.x + Math.sin(s * 0.31) * 0.22, py: still ? 0 : ptr.y + Math.sin(s * 0.23) * 0.16, idle: !still, market: onFloor ? floor.market : null, live: onFloor ? live : 0, quantum: onFloor ? floor.quantum : null, q: onFloor ? qk : 0, qHold: still ? 0.8 : fl.qh, liveHold: still ? 0.6 : fl.hold });
