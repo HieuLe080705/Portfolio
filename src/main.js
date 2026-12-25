@@ -5,7 +5,6 @@ import Lenis from 'lenis';
 import { createWorld, GROUNDS, LABELS, BOT_W, marketY } from './world.js';
 import { createFloor } from './floor.js';
 import { createReplay } from './replay.js';
-import { createRoom } from './room.js';
 import { LANGS, lang, t, onLang, setLang, applyLang } from './i18n/index.js';
 import { icons } from './icons.js';
 import { createForm } from './form.js';
@@ -143,9 +142,10 @@ const floor = createFloor($('#market'), still, +query.get('seed') || Math.floor(
 follow('#quantum', inn('top 85%'), 'top top', (p) => { fl.q = p; }); follow('#quantum', 'top top', out, (p) => { fl.qh = p; });
 follow('#market', inn('top 75%'), 'top top', (p) => { fl.in = p; }); follow('#market', 'top top', out, (p) => { fl.hold = p; });
 const replay = createReplay($('#strategy'), still); follow('#strategy', 'top top', 'bottom bottom', (p) => replay.scrub(p));
-const room = createRoom($('#people'), still); follow('.rise', 'top top', 'bottom bottom', (p) => room.scrub(p));
 let covered = false, ending = false, scrolled = 0, past = false, shut = false; const busy = [false, false, false, false];
 // the desk overview is opaque: the portrait does not come back after it, and the 3D rests while it fills the screen
+// the hero's 3D name and portrait are fixed layers: on wide screens they leave with the page text as the next section comes up
+follow('#desks', 'top bottom', 'top top', (p) => { const y = !phone.matches && p < 1 ? `0 ${(-p * innerHeight).toFixed(1)}px` : ''; $('#world').style.translate = y; $('#me').style.translate = y; });
 follow('#desks', 'top top', 'max', (p) => { past = p > 0; }); follow('#desks', 'top top', 'bottom bottom', (p) => { shut = p > 0 && p < 1; });
 ScrollTrigger.create({ trigger: '#pitch', start: 'top 70%', end: 'bottom 30%', onToggle: (s) => { busy[3] = s.isActive; } });
 // the header says which desk you are on
@@ -155,7 +155,6 @@ ScrollTrigger.create({ trigger: '#pitch', start: 'top 70%', end: 'bottom 30%', o
 });
 ScrollTrigger.create({ trigger: '#work', start: 'top 60%', endTrigger: '.more', end: 'top 60%', onToggle: (s) => { busy[0] = s.isActive && !phone.matches; } });
 ScrollTrigger.create({ trigger: '#strategy', start: 'top 70%', end: 'bottom 70%', onToggle: (s) => { busy[1] = s.isActive; } });
-ScrollTrigger.create({ trigger: '.rise', start: 'top 70%', end: 'bottom 70%', onToggle: (s) => { busy[2] = s.isActive; } });
 follow('#contact', 'top top', 'max', (p) => { covered = p > 0; }); // progress, not isActive: a jump to the very end never counts as active
 follow('#hire', 'top 60%', 'max', (p) => { ending = p > 0; });
 const time = $('#time'), bar = $('#daybar');
@@ -171,7 +170,7 @@ if (!still) {
   const heads = $$('.desks h2, .pitch h2, .scene:not(.hero) h2, .lab h2, .floor .say h2, .intro h2, .more h3, .replay h2, .open h2, .contact h2').map((h) => ({ h, done: false }));
   const split = (o) => { if (o.done) return; const s = o.h.textContent, [w, gap] = cut(s); o.h.setAttribute('aria-label', s); o.h.innerHTML = w.map((x) => `<span class="w" aria-hidden="true"><span>${clean(x)}</span></span>`).join(gap); gsap.set($$('.w > span', o.h), { yPercent: 115 }); };
   heads.forEach((o) => {
-    const sc = o.h.closest('.scene, .lab, .floor, .rise'), late = () => (sc ? (phone.matches ? 'top 22%' : 'top 45%') : 'top 85%');
+    const sc = o.h.closest('.scene, .lab, .floor'), late = () => (sc ? (phone.matches ? 'top 22%' : 'top 45%') : 'top 85%');
     ScrollTrigger.create({ trigger: sc || o.h, start: late, onEnter: () => { if (o.done) return; o.done = true; gsap.to($$('.w > span', o.h), { yPercent: 0, duration: 1, ease: 'expo.out', stagger: 0.05 }); } });
     if (sc?.matches('.scene, .lab')) gsap.from($$('.copy p, .copy dl > div, .copy small, .copy .acts', sc), { y: 28, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.07, scrollTrigger: { trigger: sc, start: () => (phone.matches ? 'top 20%' : 'top 30%') } });
   });
@@ -208,6 +207,12 @@ createForm($('#chat'));
   io.observe($('.podium'));
 }
 
+// ---------- experience: one dot for each person, and each step plays once as it arrives
+{
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.2 });
+  $$('.steps li').forEach((li) => { const box = $('.heads', li); box.innerHTML = Array.from({ length: +box.dataset.n }, (_, i) => `<i style="--i:${i}"></i>`).join(''); io.observe(li); });
+}
+
 // ---------- the bar that offers contact
 const dock = { el: $('#dock'), on: false, off: false, show(on) { if (on === dock.on) return; dock.on = on; dock.el.classList.toggle('on', on); dock.el.inert = !on; } };
 try { dock.off = sessionStorage.getItem('dock') === 'off'; } catch { /* private mode */ }
@@ -216,7 +221,7 @@ $('#dockx').addEventListener('click', () => { dock.off = true; try { sessionStor
 // ---------- theme
 let vw = innerWidth, vh = innerHeight; addEventListener('resize', () => { vw = innerWidth; vh = innerHeight; }); // asking the window for its size during a frame forces a full layout, so it is asked only when it changes
 let theme = root.dataset.theme, hex, world, frame = () => {};
-const paint = (name) => { theme = name; root.dataset.theme = name; hex = GROUNDS[name].map((h) => gsap.utils.splitColor(h)); $('meta[name=theme-color]').content = GROUNDS[name][0]; prev = ''; world?.setTheme(name); replay.theme(); room.theme(); };
+const paint = (name) => { theme = name; root.dataset.theme = name; hex = GROUNDS[name].map((h) => gsap.utils.splitColor(h)); $('meta[name=theme-color]').content = GROUNDS[name][0]; prev = ''; world?.setTheme(name); replay.theme(); };
 let prev = ''; paint(theme);
 $('#theme').addEventListener('click', (e) => {
   const next = theme === 'dark' ? 'light' : 'dark', b = e.currentTarget.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
@@ -270,13 +275,13 @@ document.addEventListener('focusin', (e) => { const p = e.target.closest?.('.pin
     const st = f > 0.001 ? f : intro.v - 1, g = Math.max(0, f), a = Math.min(7, Math.floor(g)), k = g - a, small = phone.matches;
     const c = `rgb(${hex[a].map((v, i) => Math.round(v + (hex[a + 1][i] - v) * Math.round(clamp(k * 1.6 - 0.3) * 14) / 14)).join()})`; if (c !== prev) { prev = c; toned.forEach((el) => el.style.setProperty('--tone', c)); }
     const live = still ? Math.round(fl.in) : fl.in, qk = still ? Math.round(fl.q) : fl.q, onFloor = (live > 0 || qk > 0) && f < 6;
-    if (onFloor) floor.tick(dt); replay.tick(); room.tick(s);
+    if (onFloor) floor.tick(dt); replay.tick();
     if (live + qk !== wasLive) { wasLive = live + qk; live5.forEach((el) => { el.style.setProperty('--live', live); el.style.setProperty('--q', qk); }); }
     // the portrait steps back as the camera leaves for orbit
     const mo = past ? 0 : clamp(1 - f * 2.4) * intro.me, key = `${mo.toFixed(3)}${f.toFixed(3)}`; if (me.dataset.k !== key) { me.dataset.k = key; me.style.opacity = clamp(mo * 1.6); me.style.visibility = mo > 0 ? 'visible' : 'hidden'; me.style.setProperty('--up', `${(1 - intro.me) * 16 + f * 14}vh`); me.style.setProperty('--grow', 0.6 + 0.4 * intro.me + f * 0.5); }
     // phones: every scene is a full-screen stage that fades in place
     pins.forEach((p) => {
-      const o = !small ? 1 : p.q ? clamp(qk * 3 - 2) * clamp(1 - live * 3) * clamp(1 - (f - 5) * 3.6) : p.m ? clamp(live * 3 - 2) * clamp(1 - (f - 5) * 3.6) : clamp(1.3 - Math.abs(f - p.s) * 3.8) * (p.s === 5 ? clamp(1 - qk * 3) : 1);
+      const o = !small ? 1 : p.q ? clamp(qk * 3 - 2) * clamp(1 - live * 3) * clamp(1 - (f - 5) * 3.6) : p.m ? clamp(live * 3 - 2) * clamp(1 - (f - 5) * 3.6) : past && p.s === 0 ? 0 : clamp(1.3 - Math.abs(f - p.s) * 3.8) * (p.s === 5 ? clamp(1 - qk * 3) : p.s === 6 ? clamp(1 - (f - 6) * 6) : 1);
       if (p.o !== o) { p.o = o; p.el.style.opacity = small ? o : ''; p.el.classList.toggle('off', o < 0.5); }
     });
     dock.show(!dock.off && !gated && !menu.on && !ending && scrolled > vh * 0.7 && !(f > 4.45 && f < 5.7) && !busy.includes(true)); // never over the backtest, the trading floor, the project reel or the strategy
