@@ -25,6 +25,7 @@ Address options: `?fast` goes straight to the page, `?lang=vi` (`en`, `vi`, `ko`
 | Simulated market and the bot's rules | `src/market.js` |
 | Market panel | `src/floor.js` |
 | The strategy section | `src/replay.js` (drawing), `src/strategy.js` (rules) |
+| The experience section (one figure per person) | `src/room.js` |
 | Contact form | `src/form.js` |
 | Logo and tab icon | `public/logo.svg`, and the same mark in the header of `index.html` |
 | Hero portrait (cut out, transparent) | `public/img/hieu.webp` |

@@ -214,14 +214,15 @@ const FILM_CAM = (h) => [[mix(-7, 3.2, h), mix(1.6, 3, h), mix(9.5, 12.5, h)], [
 export async function createWorld(canvas, { dpr = 1, preserve = false, photo, site = false } = {}) {
   await document.fonts.load('900 100px "Archivo Variable"').catch(() => {});
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: preserve, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(dpr);
+  renderer.setPixelRatio(dpr); if (site) renderer.debug.checkShaderErrors = false; // asking the driver for shader logs freezes the page while it scrolls
+  renderer.shadowMap.autoUpdate = !site; // the page redraws shadows only when something that casts one has moved
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.08;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 90);
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.05).texture; scene.environmentIntensity = 0.38;
   const sun = new THREE.DirectionalLight('#fff', 3);
-  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02; sun.shadow.radius = 3;
+  sun.castShadow = true; sun.shadow.mapSize.setScalar(site && innerWidth < 768 ? 1024 : 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02; sun.shadow.radius = 3;
   Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 60 });
   scene.add(sun, sun.target);
 
@@ -290,15 +291,17 @@ export async function createWorld(canvas, { dpr = 1, preserve = false, photo, si
   }
 
   const LIVE = blank(), MIXED = blank(), QF = blank(), BASE = blank();
-  let compact = null, F = [], cams = [], liveCam = null, qCam = null, heroCam = null, bright = false, W = 1, H = 1;
+  let compact = null, F = [], cams = [], liveCam = null, qCam = null, heroCam = null, bright = false, W = 1, H = 1, tick = 0, sunAt = -9, ratio = dpr;
   const ROUND = [0, 0, 1, 1, 1, 1, 1, 1, 0, 0];
   const seed = new Float32Array(N * 3).map((_, i) => rand(i, 7));
-  function resize(w, h) {
+  // nameEnd: on phones, the height in pixels where the 3D name must end, just above the text that follows it
+  function resize(w, h, nameEnd) {
     W = w; H = h; renderer.setSize(w, h, false); camera.aspect = w / h;
     const c = w / h < 0.95;
     if (c !== compact) {
       compact = c; cams = CAMS(c); liveCam = LIVE_CAM(c); qCam = Q_CAM(c, site); heroCam = HERO_CAM(c); build();
     }
+    if (c && nameEnd) heroCam = (x) => { const k = HERO_CAM(true)(x); k[2] = [0, 0.5 + (0.1 * w - nameEnd) / h]; return k; };
     last = '';
   }
   function build() { F = [scatter(), nameplate(compact && !site), map(), city(), disc(), hist(), bot(), goldF(), burst(), face(site)]; }
@@ -313,34 +316,38 @@ export async function createWorld(canvas, { dpr = 1, preserve = false, photo, si
   let last = '';
 
   // f: formation progress, -1 (scattered) .. 8 (portrait). hold: progress inside each scene.
+  let wallAt = false;
   function render({ f, hold = [], t = 0, px = 0, py = 0, idle = true, market = null, live = 0, liveHold = 0, quantum = null, q: qk = 0, qHold = 0, film = false, cam = null, side = 0 }) {
     // where the pointer touches the plane the letters stand on
     let mx = px * 5.6, my = 1.2 - py * 2.2; if (site && f < 0.6) { pv.set(px, -py, 0.5).unproject(camera).sub(camera.position); const k = -camera.position.z / pv.z; mx = camera.position.x + pv.x * k; my = camera.position.y + pv.y * k; }
     const g = clamp(f + 1, 0, F.length - 1), a = Math.min(F.length - 2, Math.floor(g)), b = a + 1, k = g - a;
     // while the market is on, the backtest ridge (formation 6) is replaced by live tiles
     const near = a === 6 || b === 6, trading = market && live > 0 && near, qOn = quantum && qk > 0 && near, over = trading || qOn;
-    if (over) {
+    tick++; const rest = site && compact && tick % 2; // phones move the walls every second frame; the camera still moves on every frame
+    if (over && !(rest && wallAt)) {
       let from = F[6];
       const blend2 = (X, Y, Z, k, lift) => { for (let i = 0; i < N; i++) {
         const j = i * 3, u = smooth(clamp(k * 1.6 - (clamp((X.p[j] + 6.5) / 13) * 0.7 + seed[j] * 0.3) * 0.6)), arc = Math.sin(Math.PI * u);
         for (let n = 0; n < 3; n++) { Z.p[j + n] = mix(X.p[j + n], Y.p[j + n], u); Z.s[j + n] = mix(X.s[j + n], Y.s[j + n], u); Z.c[j + n] = mix(X.c[j + n], Y.c[j + n], u); }
         Z.p[j + 1] += arc * seed[j + 1] * lift; Z.p[j + 2] += arc * seed[j + 2] * 2.6; } };
-      if (qOn) { quantumField(QF, quantum, t); if (qk < 1) { blend2(F[6], QF, BASE, qk, 3.4); from = BASE; } else from = QF; }
-      if (trading) { liveWall(LIVE, market); blend2(from, LIVE, MIXED, live, 1.8); } else { MIXED.p.set(from.p); MIXED.s.set(from.s); MIXED.c.set(from.c); }
+      if (qOn && !(trading && live >= 1)) { quantumField(QF, quantum, t); if (qk < 1) { blend2(F[6], QF, BASE, qk, 3.4); from = BASE; } else from = QF; }
+      if (trading) { liveWall(LIVE, market); if (live < 1) blend2(from, LIVE, MIXED, live, 1.8); else { MIXED.p.set(LIVE.p); MIXED.s.set(LIVE.s); MIXED.c.set(LIVE.c); } } else { MIXED.p.set(from.p); MIXED.s.set(from.s); MIXED.c.set(from.c); }
     }
-    const A = over && a === 6 ? MIXED : F[a], B = over && b === 6 ? MIXED : F[b], ripple = idle && g > 0.6 && g < 1.5;
+    wallAt = over; const A = over && a === 6 ? MIXED : F[a], B = over && b === 6 ? MIXED : F[b], ripple = idle && g > 0.6 && g < 1.5;
     // a slow band of light crosses settled scenes. It changes brightness only, never a bar's height.
     const sweep = idle && !over && g >= 3.6 && g < 7.4, sx = ((t * 0.16) % 1) * 22 - 11;
     const spin = clamp(1 - Math.abs(g - 4) * 1.6) * (film || idle ? 1 : 0), key = g.toFixed(5) + compact + (spin ? t : '');
     uRound.value = mix(ROUND[a], ROUND[b], smooth(clamp(k * 1.4 - 0.2))); uLive.value = trading ? clamp(live * 1.6 - 0.5) : 0;
-    if (key !== last || ripple || over || sweep) {
+    const moved = key !== last || (over && !rest);
+    if (site && (moved || ripple || Math.abs(f - sunAt) > 0.004) && !(compact && tick % 2 && f !== Math.round(f))) { renderer.shadowMap.needsUpdate = true; sunAt = f; }
+    if (moved || ((ripple || sweep) && !rest)) {
       last = key;
       const arr = tiles.instanceMatrix.array, col = tiles.instanceColor.array, spread = 0.62, zoom = a === 2;
       for (let i = 0; i < N; i++) {
         const j = i * 3, s0 = seed[j], s1 = seed[j + 1], s2 = seed[j + 2];
         const ord = zoom ? 0 : clamp((A.p[j] + 6.5) / 13) * 0.6 + s0 * 0.4;
         const u = k <= 0 ? 0 : smooth(clamp((k * (1 + spread) - ord * spread)));
-        const arc = zoom ? 0 : Math.sin(Math.PI * u), w = a === 8 || b === 8 ? 0.4 : 1;
+        const arc = zoom || u <= 0 || u >= 1 ? 0 : Math.sin(Math.PI * u), w = a === 8 || b === 8 ? 0.4 : 1;
         // the city dive is exponential, so it reads as a camera falling rather than a slide
         const uu = zoom ? (Math.pow(56, u) - 1) / 55 : u;
         v.set(
@@ -356,8 +363,8 @@ export async function createWorld(canvas, { dpr = 1, preserve = false, photo, si
           const d = Math.hypot(v.x - mx, v.y - my);
           v.z += amt * (Math.sin(v.x * 1.3 + t * 1.1) * 0.05 + Math.exp(-d * d * 1.6) * 0.75 + Math.pow(Math.max(0, Math.sin(t * 0.8 + s0 * 90)), 30) * 0.5);
         }
-        if (arc > 0.001) { e.set(arc * (s1 - 0.5) * 5, arc * (s2 - 0.5) * 5, arc * (s0 - 0.5) * 3); q.setFromEuler(e); } else q.identity();
-        m4.compose(v, q, sc).toArray(arr, i * 16);
+        if (arc > 0.001) { e.set(arc * (s1 - 0.5) * 5, arc * (s2 - 0.5) * 5, arc * (s0 - 0.5) * 3); q.setFromEuler(e); m4.compose(v, q, sc).toArray(arr, i * 16); }
+        else { const o = i * 16; arr.fill(0, o, o + 16); arr[o] = sc.x; arr[o + 5] = sc.y; arr[o + 10] = sc.z; arr[o + 12] = v.x; arr[o + 13] = v.y; arr[o + 14] = v.z; arr[o + 15] = 1; } // most tiles stand straight, so they skip the rotation maths
         col[j] = mix(A.c[j], B.c[j], u); col[j + 1] = mix(A.c[j + 1], B.c[j + 1], u); col[j + 2] = mix(A.c[j + 2], B.c[j + 2], u);
         if (sweep) { const d = v.x + v.z * 0.35 + v.y * 0.25 - sx, lit = 1 + 0.42 * Math.exp(-d * d * 1.1); col[j] *= lit; col[j + 1] *= lit; col[j + 2] *= lit; }
       }
@@ -419,7 +426,15 @@ export async function createWorld(canvas, { dpr = 1, preserve = false, photo, si
 
   const pv = new THREE.Vector3();
   const project = (x, y, z) => { pv.set(x, y, z).project(camera); return [(pv.x * 0.5 + 0.5) * W, (-pv.y * 0.5 + 0.5) * H, pv.z < 1]; };
-  return { resize, render, project, setTheme, get compact() { return compact; }, dispose: () => renderer.dispose() };
+  // build every shader and upload every texture before the visitor scrolls to them
+  async function preload() {
+    const off = []; scene.traverse((o) => { if (!o.visible) { off.push(o); o.visible = true; } });
+    try { await renderer.compileAsync(scene, camera); renderer.shadowMap.needsUpdate = true; renderer.render(scene, camera); } catch { /* they are built on demand instead */ }
+    off.forEach((o) => { o.visible = false; }); last = '';
+  }
+  // a slow machine gets fewer pixels instead of fewer frames
+  function ease() { if (ratio <= 1) return false; ratio = Math.max(1, ratio - 0.25); renderer.setPixelRatio(ratio); last = ''; return true; }
+  return { resize, render, project, setTheme, preload, ease, get compact() { return compact; }, dispose: () => renderer.dispose() };
 }
 
 const at = (lon, lat, h) => { const [x, z] = mapAt(lon, lat); return [x, h, z]; };

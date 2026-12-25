@@ -2,7 +2,7 @@
 import { createMarket } from './market.js';
 import { createQuantum } from './quantum.js';
 import { t, onLang } from './i18n/index.js';
-const px = (v) => (v / 10).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const fmt = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), px = (v) => fmt.format(v / 10);
 const signed = (v) => (v > 0 ? '+' : v < 0 ? '-' : '') + px(Math.abs(v));
 const side = (n) => (n ? t(n > 0 ? 'fl.long' : 'fl.short', { n: Math.abs(n) }) : t('fl.flat'));
 const LEVELS = 7;
@@ -15,7 +15,7 @@ export function createFloor(el, still, seed) {
   const fill = (ol, n) => { const r = Array.from({ length: n }, row); ol.append(...r); return r; };
   const asks = fill($('#asks'), LEVELS), bids = fill($('#bids'), LEVELS), tape = fill($('#tape'), 5);
   const rules = [...el.querySelectorAll('#rules li')], told = $('#told'), tag = $('#lasttag'), play = $('#play');
-  const col = $('.book'); let lx = 0; const measure = () => { lx = col.offsetWidth ? col.getBoundingClientRect().left : 0; }; measure(); addEventListener('resize', measure); document.fonts.ready.then(measure);
+  const col = $('.book'); let lx = 0, winW = innerWidth, tagWide = 70; const measure = () => { winW = innerWidth; tagWide = tag.offsetWidth + 6; lx = col.offsetWidth ? col.getBoundingClientRect().left : 0; }; measure(); addEventListener('resize', measure); document.fonts.ready.then(measure);
   let running = !still, since = 1, seen = 0, hitWas = null, note = null;
 
   // each row covers five ticks, so the ladder spans the prices traders are working
@@ -51,6 +51,6 @@ export function createFloor(el, still, seed) {
   return {
     market: m, quantum: qm,
     tick(dt) { if (!running) return; m.advance(dt); const hit = qm.tick(Math.min(dt, 0.12), m.lean); if (hit !== null) { m.quantum(hit); hitWas = hit; moved(); } since += dt; if (since > 0.12) { since = 0; draw(); } },
-    tag([x, y], on) { tag.style.opacity = on ? 1 : 0; tag.style.transform = `translate(${Math.min(x, (lx || innerWidth) - tag.offsetWidth - 8)}px, ${y}px) translateY(-50%)`; },
+    tag([x, y], on) { tag.style.opacity = on ? 1 : 0; tag.style.transform = `translate(${Math.min(x, (lx || winW) - tagWide - 8)}px, ${y}px) translateY(-50%)`; },
   };
 }
