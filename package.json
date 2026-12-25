@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build && vite build --mode single",
     "preview": "vite preview",
+    "deploy": "npm run build && wrangler deploy",
     "film:studio": "remotion studio film/index.jsx",
     "film": "FRESH=1 bash film/render.sh score intro tall mux loops"
   },
@@ -24,6 +25,7 @@
     "react-dom": "^19.3.1",
     "remotion": "^4.0.551",
     "vite": "^8.4.6",
-    "vite-plugin-singlefile": "^2.3.4"
+    "vite-plugin-singlefile": "^2.3.4",
+    "wrangler": "^4.177.0"
   }
 }

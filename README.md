@@ -55,7 +55,18 @@ The cut times are written in both `film/Intro.jsx` and `film/score.py`. Change t
 ## The simulated market
 Prices come from simulated traders matching orders, not from a data feed. The bot follows `strategy.py` in [quantvn-vn-markets](https://github.com/HieuLe080705/quantvn-vn-markets): EMA50 against EMA200, a 20-bar breakout, volume above its 20-bar mean, ATR below 3% of price, and an exit on the 10-bar channel or EMA50. Test it with `node tools/test_market.mjs`. Add `?seed=8` to the address to replay one market.
 
+## Deploy on Cloudflare
+Cloudflare Workers Builds is connected to this repository: every push to `main` builds and publishes the site.
+
+- Build command `npm run build`, deploy command `npx wrangler deploy`. `dist/` is not in the repository, so the build command must be set.
+- `wrangler.jsonc` names the Worker (`portfolio`) and serves `dist/`. `.node-version` sets Node, `package-lock.json` sets every package.
+- `worker.js` answers for the `.mp4` files only: it sends them in parts, which Safari needs to play video.
+- `public/_headers` sets the browser cache. Images, fonts and videos are kept for one day, so rename a file if a new version must show at once.
+- To try it as Cloudflare runs it: `npm run build`, then `npx wrangler dev`. To publish by hand: `npm run deploy`.
+
 ## The strategy section
+The flat chart turns into a tunnel as you scroll: the 20-bar channel becomes its floor and ceiling, and the ring at the newest bar has one arc per rule. With reduced motion the last frame is shown and nothing moves.
+
 `src/strategy.js` is a port of `gen_position()` from the same file, run on a seeded price series, because VN30 data needs a private API key. The transaction fee (0.027 points) comes from the repository's backtest; its overnight fee is left out, as the series has no dates. The simulated market trends by design, so its result says nothing about real returns.
 
 ## The quantum section

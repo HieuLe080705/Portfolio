@@ -146,10 +146,10 @@ const replay = createReplay($('#strategy'), still); follow('#strategy', 'top top
 let covered = false, ending = false, scrolled = 0; const busy = [false, false];
 ScrollTrigger.create({ trigger: '#work', start: 'top 60%', endTrigger: '.more', end: 'top 60%', onToggle: (s) => { busy[0] = s.isActive && !phone.matches; } });
 ScrollTrigger.create({ trigger: '#strategy', start: 'top 70%', end: 'bottom 70%', onToggle: (s) => { busy[1] = s.isActive; } });
-ScrollTrigger.create({ trigger: '#contact', start: 'top top', end: 'max', onToggle: (s) => { covered = s.isActive; } });
-ScrollTrigger.create({ trigger: '#hire', start: 'top 60%', end: 'max', onToggle: (s) => { ending = s.isActive; } });
+follow('#contact', 'top top', 'max', (p) => { covered = p > 0; }); // progress, not isActive: a jump to the very end never counts as active
+follow('#hire', 'top 60%', 'max', (p) => { ending = p > 0; });
 const time = $('#time'), bar = $('#daybar');
-const tick = (s) => { scrolled = s.scroll(); const m = 540 + Math.round(s.progress * 345); time.textContent = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; bar.style.transform = `scaleX(${s.progress})`; };
+const tick = (s) => { if (!$('#langs').hidden) tongue(false); scrolled = s.scroll(); const m = 540 + Math.round(s.progress * 345); time.textContent = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; bar.style.transform = `scaleX(${s.progress})`; };
 ScrollTrigger.create({ start: 0, end: 'max', onUpdate: tick, onRefresh: tick });
 
 // ---------- headlines rise word by word, once. Chinese and Japanese are cut with Intl.Segmenter

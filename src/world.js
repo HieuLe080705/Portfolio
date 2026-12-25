@@ -178,10 +178,12 @@ function quantumField(f, qs, t) {
   }
 }
 export const FACE = { u: 0.1, z: 0.62 };
-function face() {
+// on the website the portrait stands in an arch: the pieces outside it join the gold ones on the floor
+const inArch = (i, w) => { const x = i % w - (w - 1) / 2, y = Math.floor(i / w) - (w - 1) / 2; return y >= 0 || Math.hypot(x, y) <= w / 2; };
+function face(arch) {
   const f = blank(), { w, h, rgb } = portrait, u = FACE.u, c = new THREE.Color();
   for (let i = 0; i < N; i++) {
-    if (i >= w * h) { put(f, i, -3.4 + rand(i) * 6.8, 0.05, 1 + rand(i, 1) * 1.6, 0.09, 0.09, 0.09, GOLD); continue; }
+    if (i >= w * h || (arch && !inArch(i, w))) { put(f, i, -3.4 + rand(i) * 6.8, 0.05, 1 + rand(i, 1) * 1.6, 0.09, 0.09, 0.09, GOLD); continue; }
     const [r, g, b] = rgb[i], lum = (r * 0.3 + g * 0.59 + b * 0.11) / 255, d = 0.08 + lum * 0.42;
     c.setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace);
     put(f, i, ((i % w) - (w - 1) / 2) * u, (h - 0.5 - Math.floor(i / w)) * u, d / 2, u * 0.93, u * 0.93, d, c);
@@ -204,7 +206,7 @@ const CAMS = (compact) => [
   (h) => [[mix(-6, -0.4, smooth(clamp(h * 1.5))), 3.3, mix(9.5, 13.2, smooth(clamp(h * 1.5)))], [0, 3.05, 0], [compact ? 0 : -0.2, compact ? 0.17 : -0.03], compact ? 6.8 : 14.6],
 ];
 // on the website the nameplate stands beside the portrait (desktop) or in front of it (phones)
-const HERO_CAM = (compact) => (h) => (compact ? [[-1.4 + h, 2.3, 13], [0, 1, 0], [0, 0.045], 11.5] : [[-2.2 + h * 1.6, 2.2 + h, 13], [0, 1, 0], [-0.215, 0.135], 21.5]);
+const HERO_CAM = (compact) => (h) => (compact ? [[-1.4 + h, 2.3, 13], [0, 1, 0], [0, -0.052], 11.5] : [[-2.2 + h * 1.6, 2.2 + h, 13], [0, 1, 0], [-0.215, 0.135], 21.5]);
 const LIVE_CAM = (compact) => (h) => compact ? [[3.3 + mix(-1, 0.6, h), 3, 13], [3.3, 2.1, 0], [0, 0.262], 6.5] : [[mix(-4.2, 3.4, h), mix(3.4, 2.6, h), 13], [0, 2.15, 0], [0.122, -0.012], 18.6];
 const Q_CAM = (compact, site) => (h) => { const a = mix(-0.95, 0.75, h), d = mix(compact ? 11 : 7.2, compact ? 14.5 : 13.6, smooth(clamp(h * 1.5))); return [[Math.sin(a) * d, mix(0.75, 4.6, smooth(h)), Math.cos(a) * d], [0, mix(1.7, 2.75, smooth(clamp(h * 1.5))), 0], [compact ? 0 : -0.15, compact ? (site ? 0.215 : 0.15) : -0.02], compact ? (site ? 7.6 : 6.4) : 9.5]; };
 const FILM_CAM = (h) => [[mix(-7, 3.2, h), mix(1.6, 3, h), mix(9.5, 12.5, h)], [mix(1.4, 0, h), 2.15, 0], [0, 0.085], mix(11, 14.6, h)];
@@ -280,7 +282,9 @@ export async function createWorld(canvas, { dpr = 1, preserve = false, photo, si
     if (tex) {
       tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
       photoMat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, toneMapped: false });
-      const pw = portrait.w * FACE.u, ph = portrait.h * FACE.u, m = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), photoMat);
+      const pw = portrait.w * FACE.u, ph = portrait.h * FACE.u, shape = new THREE.Shape().moveTo(-pw / 2, -ph / 2).lineTo(pw / 2, -ph / 2).lineTo(pw / 2, ph / 2 - pw / 2).absarc(0, ph / 2 - pw / 2, pw / 2, 0, Math.PI).lineTo(-pw / 2, -ph / 2);
+      const plane = site ? new THREE.ShapeGeometry(shape, 48) : new THREE.PlaneGeometry(pw, ph), uv = plane.attributes.uv, at0 = plane.attributes.position; if (site) for (let i = 0; i < uv.count; i++) uv.setXY(i, at0.getX(i) / pw + 0.5, at0.getY(i) / ph + 0.5);
+      const m = new THREE.Mesh(plane, photoMat);
       m.position.set(0, ph / 2, FACE.z); scene.add(m); photoMat.userData.mesh = m;
     }
   }
@@ -297,7 +301,7 @@ export async function createWorld(canvas, { dpr = 1, preserve = false, photo, si
     }
     last = '';
   }
-  function build() { F = [scatter(), nameplate(compact && !site), map(), city(), disc(), hist(), bot(), goldF(), burst(), face()]; }
+  function build() { F = [scatter(), nameplate(compact && !site), map(), city(), disc(), hist(), bot(), goldF(), burst(), face(site)]; }
   function setTheme(name) {
     [PALE, GOLD, MOSS, DEEP, COAL, BOOK, FALL].forEach((c, i) => c.set(TONES[name][i])); bright = name === 'light'; setDay(bright);
     marks.material.color.set(bright ? '#b97f00' : '#f5c842'); cBot.material.uniforms.uC.value.set(bright ? '#2f8a72' : '#6fc0a6'); cGold[0].material.uniforms.uC.value.set(bright ? '#2f8a72' : '#7dbfa4');
@@ -431,6 +435,6 @@ export const LABELS = [
   { s: 5, p: [-BOT_W / 2, 0.5, 0.6], a: 'Aug 2018', b: 'backtest starts', to: 0.45 },
   { s: 5, p: [BOT_W / 2, botY(163) + 0.15, 0.6], a: 'Jun 2026', b: 'after fees', from: 0.5 },
   { s: 6, p: [189 * GU - GW / 2, goldY(3691) + 0.25, 0], a: 'Oct 2025', b: 'USD 3,692', from: 0.15, to: 0.6, left: 1 },
-  { s: 6, p: [GW / 2 - 0.1, goldY(4044), 0.95], a: 'Sep 2027', b: 'USD 4,044', from: 0.62, left: 1 },
-  { s: 6, p: [GW / 2 - 0.1, goldY(4126) + 0.1, -0.95], a: 'If the shift lasts', b: 'USD 4,126', from: 0.62 },
+  { s: 6, p: [GW / 2 - 0.1, goldY(4044), 0.95], a: 'Sep 2027', b: 'USD 4,044', from: 0.62, left: 1, c: [GW / 2 - 2.2, goldY(4044) - 1.7, 0.95] },
+  { s: 6, p: [GW / 2 - 0.1, goldY(4126) + 0.1, -0.95], a: 'If the shift lasts', b: 'USD 4,126', from: 0.62, c: [GW / 2 - 2.4, goldY(4126) + 0.75, -0.95] },
 ];
